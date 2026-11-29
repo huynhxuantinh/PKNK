@@ -72,9 +72,9 @@
   gap: 4px;
   margin: 0;
   padding: 12px 14px;
-  border: 1px solid var(--admin-border);
+  border: 1px solid #bfe5e8;
   border-radius: 10px;
-  background: #fcf6f1;
+  background: #f1fbfc;
   color: var(--admin-text);
 }
 
@@ -187,9 +187,9 @@
   min-width: 0;
   gap: 0.7rem;
   padding: 0.85rem;
-  border: 1px solid var(--admin-border);
+  border: 1px solid #d8e7eb;
   border-radius: 10px;
-  background: #fffaf7;
+  background: #f9fcfd;
 }
 
 .draftLines input {
@@ -225,16 +225,16 @@
 
 .addLine {
   justify-self: start;
-  border: 1px dashed var(--admin-border-strong);
-  background: #fffaf7;
-  color: var(--admin-teal-700);
+  border: 1px dashed #84c3cf;
+  background: #f3fbfc;
+  color: #087c9d;
 }
 
 .draftPreview {
   margin: 0;
   padding: 0.8rem;
   border-radius: 9px;
-  background: #fcf6f1;
+  background: #edf7f8;
 }
 
 .draftPreview > div {

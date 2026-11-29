@@ -6,10 +6,10 @@
   grid-template-columns: minmax(0, 0.94fr) minmax(340px, 1.06fr);
   margin: -30px auto 0;
   overflow: hidden;
-  border: 1px solid #e9ddd5;
-  border-radius: 10px;
+  border: 1px solid #cfe5e9;
+  border-radius: 18px;
   background: #fff;
-  box-shadow: none;
+  box-shadow: 0 16px 38px rgb(16 74 88 / 0.1);
 }
 .lead {
   position: relative;
@@ -19,7 +19,7 @@
   overflow: hidden;
   flex-direction: column;
   align-items: flex-start;
-  background: linear-gradient(150deg, #522d33 0%, #913b45 100%);
+  background: linear-gradient(150deg, #103c4f 0%, #0d6d82 100%);
   color: #fff;
 }
 .lead::after {
@@ -56,7 +56,7 @@
 .copy {
   max-width: 335px;
   margin: 18px 0 0;
-  color: #fff4ed;
+  color: #edf8fa;
   font-size: 14px;
   line-height: 1.65;
 }
@@ -71,7 +71,7 @@
   background: rgb(255 255 255 / 0.1);
 }
 .code span {
-  color: #f1e4dc;
+  color: #e2f3f6;
   font-size: 11px;
   font-weight: 750;
   letter-spacing: 0.07em;
@@ -86,15 +86,15 @@
 .action {
   margin-top: 12px;
   background: #fff;
-  color: #782d37;
+  color: #07566e;
   font-size: 12px;
 }
 .action:hover {
-  background: #f9eee7;
+  background: #dff9fb;
 }
 .details {
   padding: 48px;
-  background: #fffdfb;
+  background: linear-gradient(145deg, #fff 0%, #f5fbfc 100%);
 }
 .details header {
   display: flex;
@@ -102,14 +102,14 @@
   justify-content: space-between;
   gap: 16px;
   padding-bottom: 24px;
-  border-bottom: 1px solid #eee4dd;
+  border-bottom: 1px solid #dcecef;
 }
 .details header > div {
   display: grid;
   gap: 7px;
 }
 .details header span {
-  color: #6c5b56;
+  color: #526571;
   font-size: 11px;
   font-weight: 800;
   letter-spacing: 0.08em;
@@ -141,10 +141,10 @@
   min-height: 67px;
   gap: 14px;
   padding: 15px 0;
-  border-bottom: 1px solid #eee4dd;
+  border-bottom: 1px solid #dcecef;
 }
 .details dt {
-  color: #6c5b56;
+  color: #526571;
   font-size: 11px;
   font-weight: 800;
   letter-spacing: 0.07em;

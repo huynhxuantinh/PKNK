@@ -2,7 +2,3 @@
 .reportActions button { padding: 0.48rem 0.72rem; border: 1px solid #bddae2; border-radius: 8px; background: #fff; color: #087c9d; font: inherit; font-size: 0.74rem; font-weight: 800; cursor: pointer; }
 .reportActions button:hover:not(:disabled) { border-color: #078fad; background: #effafd; }
 .reportActions button:disabled { cursor: not-allowed; opacity: 0.5; }
-.reportActions button { border-color: var(--admin-border-strong); color: var(--admin-teal-700); }
-.reportActions button:hover:not(:disabled) { border-color: var(--admin-teal-700); background: #fcf5f0; }
-.reportActions small { color: var(--admin-muted); }
-@media (max-width: 720px) { .reportActions { justify-content: flex-start; } }

@@ -324,24 +324,3 @@
   .pagination button { min-height: 40px; }
   .footer { flex-direction: column; gap: 4px; font-size: 9px; }
 }
-
-.hero { background: linear-gradient(115deg, #562d35, #913d49); }
-.hero :global(.eyebrow),
-.hero > div > p:last-child { color: #f5dcd7; }
-.invoiceStat > span,
-.jobIdentity strong,
-.jobAmount { color: #60323a; }
-.jobIdentity span,
-.jobIdentity small,
-.footer { color: #806967; }
-.invoiceIssued { border-top-color: #bd7177; }
-.invoiceIssued::before { background: #f6e9e4; color: #983e4a; }
-.invoiceReady { border-top-color: #d1a26e; }
-.invoiceJob { border-color: var(--admin-border); }
-.invoiceJob > .invoiceJobLink:hover { background: #fbf2ed; }
-.sectionHeading > :global(.admin-button--secondary) { border-color: var(--admin-border-strong); color: var(--admin-teal-700); }
-.root :global(a:focus-visible),
-.root :global(button:focus-visible) { outline-color: #d99197; }
-@media (max-width: 620px) {
-  .quickActions a { grid-template-columns: 32px minmax(0, 1fr) 12px; }
-}

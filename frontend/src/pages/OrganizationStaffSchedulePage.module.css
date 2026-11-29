@@ -6,6 +6,3 @@
 .filterActions :global(.button-secondary) { border-color: #cbdfe7; background: #fff; color: #087c9d; }
 @media (max-width: 980px) { .filterGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 720px) { .filterGrid { grid-template-columns: 1fr; } .filterActions { justify-content: stretch; } .filterActions button { flex: 1; } }
-.filterGrid label { color: var(--admin-text); }
-.filterGrid select { border-color: var(--admin-border-strong); color: var(--admin-text); background: #fffdfa; }
-.filterActions :global(.button-secondary) { border-color: var(--admin-border-strong); color: var(--admin-teal-700); }

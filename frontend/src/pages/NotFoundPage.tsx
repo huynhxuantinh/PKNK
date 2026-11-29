@@ -4,7 +4,6 @@ import { AuthBar } from "../auth/AuthBar";
 import { PublicFooter } from "../components/public/PublicFooter";
 import { PublicMobileNavigation } from "../components/public/PublicMobileNavigation";
 import { Seo } from "../seo/Seo";
-import "./NotFoundPage.css";
 
 const publicLinks = [
   { to: "/bang-gia", label: "Bảng giá" },

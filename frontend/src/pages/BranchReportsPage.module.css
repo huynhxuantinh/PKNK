@@ -3,7 +3,6 @@
   color: var(--admin-navy-900);
   font-size: clamp(28px, 4vw, 38px);
 }
-
 .page > :global(.branch-management-filters) {
   align-items: end;
   margin: 0 0 18px;
@@ -58,48 +57,4 @@
   .page :global(.branch-report-print-button) {
     order: 0;
   }
-}
-
-.hero {
-  margin: 16px 0 20px;
-  padding: 26px 28px;
-  border-radius: 24px;
-  background: linear-gradient(115deg, #562d35, #913d49);
-  color: #fff;
-}
-.hero h1 { margin: 7px 0; color: #fff; font-size: clamp(27px, 4vw, 38px); line-height: 1.2; }
-.hero p { margin: 0; color: #f5dcd7; font-size: 13px; line-height: 1.6; }
-.hero p:first-child { font-size: 10px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
-.page :global(.staff-schedule-back) { color: var(--admin-teal-700); }
-.page :global(.branch-management-filters input) { min-width: 0; border-color: var(--admin-border-strong); color: var(--admin-text); }
-.page :global(.branch-report-print-button) { border-color: var(--admin-border-strong) !important; color: var(--admin-teal-700) !important; }
-.page :global(.branch-report-print-button:not(:disabled):hover) { background: #fbf2ed !important; }
-.page :global(.branch-management-summary article) { min-width: 0; border-color: var(--admin-border); box-shadow: var(--admin-shadow-sm); }
-.page :global(.branch-management-summary span),
-.page :global(.branch-management-summary small) { color: var(--admin-muted); }
-.page :global(.branch-management-summary strong) { color: var(--admin-navy-900); overflow-wrap: anywhere; font-size: clamp(22px, 2.3vw, 30px); }
-.page :global(.branch-management-summary article:first-child strong) { font-size: clamp(19px, 1.5vw, 23px); }
-.page :global(.branch-report-analytics .eyebrow),
-.page :global(.branch-report-eyebrow),
-.page :global(.branch-report-table td:last-child) { color: var(--admin-teal-700); }
-.page :global(.branch-report-table th) { color: var(--admin-muted); }
-.page :global(.branch-report-table th),
-.page :global(.branch-report-table td) { border-color: var(--admin-border); }
-.page :global(.branch-report-ring.is-chair) { --ring-color: #983e4a; }
-.page :global(.branch-report-ring) { background: conic-gradient(var(--ring-color) var(--rate), #f2e6df 0); }
-.page :global(.branch-report-chart-card),
-.page :global(.branch-report-rate-card),
-.page :global(.branch-report-daily) { min-width: 0; border-color: var(--admin-border); }
-.page :global(.branch-report-daily > header) { border-color: var(--admin-border); }
-.page :global(.branch-report-daily h2) { color: var(--admin-navy-900); }
-.page :global(.branch-report-daily header small) { color: var(--admin-muted); }
-.page :global(.branch-report-bars) { overflow-x: auto; }
-.page :global(button:focus-visible),
-.page :global(input:focus-visible),
-.page :global(a:focus-visible) { outline: 3px solid #d99197; outline-offset: 2px; }
-@media (max-width: 700px) { .hero { padding: 22px; border-radius: 18px; } }
-@media (max-width: 560px) {
-  .page :global(.branch-management-summary article:first-child) { grid-column: 1 / -1; }
-  .page :global(.branch-report-table th),
-  .page :global(.branch-report-table td) { padding: 10px 7px; font-size: 12px; white-space: nowrap; }
 }

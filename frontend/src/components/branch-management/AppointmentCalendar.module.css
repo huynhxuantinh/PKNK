@@ -38,6 +38,3 @@
 .root :global(.appointment-calendar__detail-actions .button-quiet) { background: #e9f4f6; color: #087c9d; }
 .root :global(.appointment-calendar__action-note) { flex-basis: 100%; color: var(--admin-muted); font-size: 10px; text-align: right; }
 @media (max-width: 700px) { .root :global(.appointment-calendar__detail) { align-items: flex-start; flex-direction: column; } .root :global(.appointment-calendar__detail-actions) { justify-content: flex-start; } }
-.root :global(.appointment-calendar__time-header), .root :global(.appointment-calendar__column-headers), .root :global(.appointment-calendar__detail) { background: #fffaf7; }
-.root :global(.appointment-calendar__legend), .root :global(.appointment-calendar__detail p:not(.eyebrow)) { color: var(--admin-muted); }
-.root :global(.appointment-calendar__detail-actions .button-quiet) { background: var(--admin-teal-100); color: var(--admin-teal-700); }
