@@ -86,6 +86,186 @@
 .admin-menu-toggle { display: none; border: 1px solid var(--admin-border-strong); border-radius: var(--admin-radius-sm); background: var(--admin-surface); color: var(--admin-teal-700); font-size: 18px; line-height: 1; padding: 7px 9px; }
 .admin-menu-toggle:focus-visible, .admin-sidebar a:focus-visible { outline: 3px solid rgba(17, 141, 168, .28); outline-offset: 3px; }
 .admin-shell-content > .branch-management-page { min-height: calc(100vh - 70px); }
+.admin-shell--warm {
+  --admin-navy-900: #4f2830;
+  --admin-navy-800: #60323a;
+  --admin-teal-700: #983e4a;
+  --admin-teal-600: #a74c57;
+  --admin-teal-100: #f6e9e4;
+  --admin-canvas: #fcf8f4;
+  --admin-text: #4f2830;
+  --admin-muted: #806967;
+  --admin-border: #ead9d0;
+  --admin-border-strong: #dfc2bd;
+  --admin-info: #984652;
+  --admin-info-bg: #f7eae5;
+  --admin-shadow-sm: 0 4px 16px rgba(92, 44, 48, .04);
+  --admin-shadow-md: 0 16px 36px rgba(92, 44, 48, .10);
+  background: #fcf8f4;
+}
+.admin-shell--warm .admin-brand-wordmark { filter: brightness(0) saturate(100%) invert(26%) sepia(28%) saturate(1332%) hue-rotate(306deg) brightness(91%); }
+.admin-shell--warm .admin-sidebar { background: #fffdfa; }
+.admin-shell--warm .admin-topbar { border-color: var(--admin-border); background: rgba(255, 253, 250, .95); }
+.admin-shell--warm .admin-sidebar-nav a { color: #74585a; }
+.admin-shell--warm .admin-sidebar-nav a:hover { background: #fbf2ed; color: var(--admin-teal-700); }
+.admin-shell--warm .admin-sidebar-nav a.active { border-color: #e9ccc5; background: #f8eae4; color: var(--admin-teal-700); }
+.admin-shell--warm .admin-sidebar-nav span { background: #f8efea; color: #9b6469; }
+.admin-shell--warm .admin-sidebar-nav a.active span { background: var(--admin-teal-700); color: #fff; }
+.admin-shell--warm .admin-sidebar-group-label { color: #ab8e8a; }
+.admin-shell--warm .admin-scope-picker { border-color: var(--admin-border); background: #fffdfa; }
+.admin-shell--warm .admin-notification-trigger { color: var(--admin-teal-700); }
+.admin-shell--warm .admin-area-switch { background: #f8eeea; color: var(--admin-teal-700); }
+.admin-shell--warm .staff-schedule-page { background: #fcf8f4; }
+.admin-shell--warm .branch-report-page { background: #fcf8f4; color: var(--admin-text); }
+.admin-shell--warm .organization-page-scope { background: #fcf8f4; color: var(--admin-text); }
+.admin-shell--warm .organization-page-scope .branch-management-hero { background: linear-gradient(115deg, #562d35, #913d49); box-shadow: none; }
+.admin-shell--warm .organization-page-scope .branch-management-hero::after { display: none; }
+.admin-shell--warm .organization-page-scope .branch-management-hero > div > span,
+.admin-shell--warm .organization-page-scope .branch-management-hero p,
+.admin-shell--warm .organization-page-scope .organization-date-range label { color: #f5dcd7; }
+.admin-shell--warm .organization-page-scope .organization-date-range input { color: var(--admin-text); }
+.admin-shell--warm .organization-page-scope .organization-date-range button { color: var(--admin-teal-700); }
+.admin-shell--warm .organization-page-scope .organization-quick-ranges button { color: #fff; }
+.admin-shell--warm .organization-page-scope .organization-date-range .organization-quick-ranges button.is-active { background: #fffdfa; color: var(--admin-teal-700); }
+.admin-shell--warm .organization-page-scope .organization-network-summary article,
+.admin-shell--warm .organization-page-scope .branch-management-summary article,
+.admin-shell--warm .organization-page-scope .organization-report-section { min-width: 0; border-color: var(--admin-border); background: #fff; box-shadow: var(--admin-shadow-sm); }
+.admin-shell--warm .organization-page-scope .organization-network-summary span,
+.admin-shell--warm .organization-page-scope .organization-network-summary small,
+.admin-shell--warm .organization-page-scope .branch-management-summary span,
+.admin-shell--warm .organization-page-scope .branch-management-summary small,
+.admin-shell--warm .organization-page-scope .organization-report-table small { color: var(--admin-muted); }
+.admin-shell--warm .organization-page-scope .organization-network-summary strong,
+.admin-shell--warm .organization-page-scope .branch-management-summary strong,
+.admin-shell--warm .organization-page-scope .organization-finance-kpi strong,
+.admin-shell--warm .organization-page-scope .organization-report-section h2 { color: var(--admin-navy-900); }
+.admin-shell--warm .organization-page-scope .organization-finance-kpi span,
+.admin-shell--warm .organization-page-scope .organization-finance-kpi small,
+.admin-shell--warm .organization-page-scope .organization-table-note { color: var(--admin-muted); }
+.admin-shell--warm .organization-page-scope .organization-finance-kpi strong { overflow-wrap: anywhere; }
+.admin-shell--warm .organization-page-scope .organization-report-actions button { border-color: var(--admin-border-strong); color: var(--admin-teal-700); }
+.admin-shell--warm .organization-page-scope .organization-report-actions button:hover:not(:disabled) { border-color: var(--admin-teal-700); background: #fcf5f0; }
+.admin-shell--warm .organization-page-scope .organization-report-actions small { color: var(--admin-muted); }
+.admin-shell--warm .organization-page-scope section[aria-labelledby="operations-summary-title"] .organization-report-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.admin-shell--warm .organization-page-scope .branch-management-summary strong { font-size: clamp(20px, 2vw, 28px); overflow-wrap: anywhere; }
+.admin-shell--warm .organization-page-scope .branch-report-eyebrow,
+.admin-shell--warm .organization-page-scope .organization-inline-link { color: var(--admin-teal-700); }
+.admin-shell--warm .organization-page-scope .organization-inline-link { border-color: var(--admin-border-strong); background: #fffdfa; }
+.admin-shell--warm .organization-page-scope .branch-report-table th,
+.admin-shell--warm .organization-page-scope .branch-report-table td { border-color: var(--admin-border); }
+.admin-shell--warm .organization-page-scope .branch-report-table th { color: var(--admin-muted); }
+.admin-shell--warm .organization-page-scope .branch-report-table td:last-child { color: var(--admin-teal-700); }
+.admin-shell--warm .organization-page-scope .organization-report-table { min-width: 740px; }
+.admin-shell--warm .organization-page-scope .branch-report-daily.organization-report-section { padding: 1.5rem; border: 1px solid var(--admin-border); border-radius: 18px; }
+.admin-shell--warm .organization-page-scope .branch-report-empty { color: var(--admin-muted); }
+.admin-shell--warm .organization-page-scope .organization-revenue-chart { border-color: var(--admin-border); background: #fffaf7; }
+.admin-shell--warm .organization-page-scope .organization-revenue-chart__bar i { background: linear-gradient(180deg, #bd7378, #983e4a); }
+.admin-shell--warm .organization-page-scope .organization-hero-stat { color: #f5dcd7; }
+.admin-shell--warm .organization-page-scope .organization-report-section > header small,
+.admin-shell--warm .organization-page-scope .organization-branch-cell small,
+.admin-shell--warm .organization-page-scope .organization-audit-detail dt,
+.admin-shell--warm .organization-page-scope .organization-hint { color: var(--admin-muted); }
+.admin-shell--warm .organization-page-scope .organization-branch-cell strong,
+.admin-shell--warm .organization-page-scope .organization-audit-detail dd { color: var(--admin-navy-900); }
+.admin-shell--warm .organization-page-scope .admin-data-table th { background: #fcf6f1; }
+.admin-shell--warm .organization-page-scope .organization-row-actions button,
+.admin-shell--warm .organization-page-scope .organization-row-actions a { border-color: var(--admin-border-strong); color: var(--admin-teal-700); }
+.admin-shell--warm .organization-page-scope .organization-row-actions button:hover,
+.admin-shell--warm .organization-page-scope .organization-row-actions a:hover { background: #fcf5f0; }
+.admin-shell--warm .organization-page-scope .organization-primary-button { background: var(--admin-teal-700); color: #fff; text-decoration: none; }
+.admin-shell--warm .organization-page-scope .admin-modal header .admin-button { background: #f8eeea; }
+.admin-shell--warm .organization-page-scope .organization-audit-detail { border-color: var(--admin-border); }
+.admin-shell--warm .organization-page-scope section[aria-labelledby="organization-audit-filters-title"] .organization-filter-grid label { min-width: 0; color: var(--admin-muted); }
+.admin-shell--warm .organization-page-scope section[aria-labelledby="organization-audit-filters-title"] .organization-filter-grid input,
+.admin-shell--warm .organization-page-scope section[aria-labelledby="organization-audit-filters-title"] .organization-filter-grid select { min-width: 0; border-color: var(--admin-border-strong); color: var(--admin-text); }
+.admin-shell--warm .organization-page-scope section[aria-labelledby="organization-audit-filters-title"] .organization-filter-actions button { border-color: var(--admin-teal-700); background: var(--admin-teal-700); color: #fff; }
+.admin-shell--warm .organization-page-scope section[aria-labelledby="organization-audit-filters-title"] .organization-filter-actions .button-secondary { border-color: var(--admin-border-strong); background: #fffdfa; color: var(--admin-teal-700); }
+.admin-shell--warm .organization-page-scope section[aria-labelledby="organization-audit-table-title"] .organization-pagination { color: var(--admin-muted); }
+.admin-shell--warm .organization-page-scope section[aria-labelledby="organization-audit-table-title"] .organization-pagination button { border-color: var(--admin-border-strong); color: var(--admin-teal-700); }
+.admin-shell--warm .organization-page-scope .organization-audit-json span { color: var(--admin-muted); }
+.admin-shell--warm .organization-page-scope .organization-audit-json pre { border-color: var(--admin-border); background: #fffaf7; color: var(--admin-text); }
+.admin-shell--warm .organization-page-scope .organization-settings { min-width: 0; border-color: var(--admin-border); background: #fff; box-shadow: var(--admin-shadow-sm); }
+.admin-shell--warm .organization-page-scope .organization-settings h2 { color: var(--admin-navy-900); }
+.admin-shell--warm .organization-page-scope .organization-settings > header small,
+.admin-shell--warm .organization-page-scope .organization-settings-form label,
+.admin-shell--warm .organization-page-scope .organization-settings-actions p { color: var(--admin-muted); }
+.admin-shell--warm .organization-page-scope .organization-settings-form label { min-width: 0; }
+.admin-shell--warm .organization-page-scope .organization-settings-form input:not([type="checkbox"]) { min-width: 0; border-color: var(--admin-border-strong); color: var(--admin-text); }
+.admin-shell--warm .organization-page-scope .organization-settings-form .organization-checkbox { border-color: var(--admin-border); background: #fffaf7; color: var(--admin-text); }
+.admin-shell--warm .organization-page-scope .organization-settings-form input[type="checkbox"] { accent-color: var(--admin-teal-700); }
+.admin-shell--warm .organization-page-scope .organization-settings-actions button { background: var(--admin-teal-700); }
+.admin-shell--warm .organization-page-scope .organization-settings .confirmation-modal h2 { color: var(--admin-navy-900); }
+.admin-shell--warm .organization-page-scope .organization-settings .confirmation-modal p { color: var(--admin-muted); }
+.admin-shell--warm .organization-page-scope .organization-settings .confirmation-modal button:not(.confirmation-modal-cancel) { background: var(--admin-teal-700); }
+.admin-shell--warm .organization-page-scope .organization-settings .confirmation-modal-cancel { border-color: var(--admin-border-strong); color: var(--admin-teal-700); }
+.admin-shell--warm .organization-page-scope .organization-detail-kpis article,
+.admin-shell--warm .organization-page-scope .organization-location-field { border-color: var(--admin-border); background: #fffaf7; }
+.admin-shell--warm .organization-page-scope .organization-detail-kpis span,
+.admin-shell--warm .organization-page-scope .organization-location-heading p,
+.admin-shell--warm .organization-page-scope .organization-form-grid label { color: var(--admin-muted); }
+.admin-shell--warm .organization-page-scope .organization-detail-kpis strong,
+.admin-shell--warm .organization-page-scope .organization-location-heading strong { color: var(--admin-navy-900); }
+.admin-shell--warm .organization-page-scope .organization-form-grid input,
+.admin-shell--warm .organization-page-scope .organization-form-grid select,
+.admin-shell--warm .organization-page-scope .organization-form-grid textarea { border-color: var(--admin-border-strong); color: var(--admin-text); }
+.admin-shell--warm .organization-page-scope .organization-modal-actions button:not(.button-secondary),
+.admin-shell--warm .organization-page-scope .location-picker-search button { border-color: var(--admin-teal-700); background: var(--admin-teal-700); color: #fff; }
+.admin-shell--warm .organization-page-scope .organization-modal-actions .button-secondary,
+.admin-shell--warm .organization-page-scope .location-picker-toolbar button:not(.is-danger) { border-color: var(--admin-border-strong); background: #fff; color: var(--admin-teal-700); }
+.admin-shell--warm .organization-page-scope button:focus-visible,
+.admin-shell--warm .organization-page-scope input:focus-visible,
+.admin-shell--warm .organization-page-scope a:focus-visible { outline: 3px solid #d99197; outline-offset: 2px; }
+@media (max-width: 760px) {
+  .admin-shell--warm .organization-page-scope section[aria-labelledby="operations-summary-title"] .organization-report-grid { grid-template-columns: 1fr; }
+  .admin-shell--warm .organization-page-scope .organization-report-actions { justify-content: flex-start; }
+  .admin-shell--warm .organization-page-scope .branch-report-table-wrap:has(.organization-report-table)::before { display: block; padding: 0 0 10px; color: var(--admin-muted); font-size: 11px; content: 'Vuốt ngang để xem các cột còn lại.'; }
+  .admin-shell--warm .organization-page-scope section[aria-label="Danh sách lịch hẹn toàn chuỗi"] .admin-table-wrap::before { display: block; padding: 10px 12px; color: var(--admin-muted); font-size: 11px; content: 'Vuốt ngang để xem đầy đủ thông tin và thao tác.'; }
+  .admin-shell--warm .organization-page-scope section[aria-label="Ca làm nha sĩ"] .admin-table-wrap::before,
+  .admin-shell--warm .organization-page-scope section[aria-label="Lịch nghỉ nha sĩ"] .admin-table-wrap::before { display: block; padding: 10px 12px; color: var(--admin-muted); font-size: 11px; content: 'Vuốt ngang để xem đầy đủ thông tin.'; }
+  .admin-shell--warm .organization-page-scope section[aria-label="Doanh thu theo chi nhánh"] .admin-table-wrap::before { display: block; padding: 10px 12px; color: var(--admin-muted); font-size: 11px; content: 'Vuốt ngang để xem đầy đủ thông tin.'; }
+  .admin-shell--warm .organization-page-scope section[aria-label="So sánh vận hành theo chi nhánh"] .admin-table-wrap::before { display: block; padding: 10px 12px; color: var(--admin-muted); font-size: 11px; content: 'Vuốt ngang để xem đầy đủ thông tin.'; }
+  .admin-shell--warm .organization-page-scope section[aria-labelledby="organization-branches-title"] .admin-table-wrap::before { display: block; padding: 10px 12px; color: var(--admin-muted); font-size: 11px; content: 'Vuốt ngang để xem đầy đủ thông tin và thao tác.'; }
+  .admin-shell--warm .organization-page-scope section[aria-labelledby="organization-services-title"] .admin-table-wrap::before,
+  .admin-shell--warm .organization-page-scope .organization-service-comparison .admin-table-wrap::before { display: block; padding: 10px 12px; color: var(--admin-muted); font-size: 11px; content: 'Vuốt ngang để xem đầy đủ thông tin.'; }
+}
+.admin-shell--warm .staff-schedule-page .admin-data-table th { background: #fcf6f1; }
+.admin-shell--warm .staff-schedule-page .admin-button--secondary { border-color: var(--admin-border-strong); }
+.admin-shell--warm .staff-schedule-page .branch-staff-page__modal-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.admin-shell--warm .staff-schedule-page .admin-modal header .admin-button { background: #f8eeea; }
+.admin-shell--warm .admin-breadcrumb { min-width: 0; }
+.admin-shell--warm .admin-breadcrumb strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.admin-shell--warm .admin-sidebar a:focus-visible,
+.admin-shell--warm .admin-menu-toggle:focus-visible { outline-color: #d99197; }
+.admin-shell--warm .admin-notifications-heading {
+  min-height: 140px;
+  align-items: center;
+  padding: 26px 28px;
+  border-radius: 20px;
+  background: linear-gradient(115deg, #562d35, #913d49);
+  color: #fff;
+}
+.admin-shell--warm .admin-notifications-heading h1 { margin: 6px 0; color: #fff; font-size: clamp(27px, 4vw, 38px); }
+.admin-shell--warm .admin-notifications-heading p,
+.admin-shell--warm .admin-notifications-heading .admin-notifications-eyebrow { color: #f5dcd7 !important; }
+.admin-shell--warm .admin-notifications-mark-all { border-color: #e6c4bc; background: #fffdfa; color: var(--admin-teal-700); }
+.admin-shell--warm .admin-notifications-mark-all:disabled { color: #826e6c; opacity: .75; }
+.admin-shell--warm .admin-notifications-list { border-radius: 16px; box-shadow: var(--admin-shadow-sm); }
+.admin-shell--warm .admin-notifications-row { border-color: var(--admin-border); }
+.admin-shell--warm .admin-notifications-row:hover { background: #fcf5f0; }
+.admin-shell--warm .admin-notifications-row.is-unread { border-left: 3px solid var(--admin-teal-700); background: #fdf3ee; }
+.admin-shell--warm .admin-notifications-row__content { overflow-wrap: anywhere; }
+.admin-shell--warm .admin-notifications-row__action { white-space: nowrap; }
+.admin-shell--warm .admin-notifications-state { border-radius: 16px; }
+.admin-shell--warm .admin-notification-trigger:hover,
+.admin-shell--warm .admin-notification-trigger[aria-expanded="true"],
+.admin-shell--warm .admin-notification-item:hover { border-color: var(--admin-border-strong); background: #fcf5f0; }
+.admin-shell--warm .admin-notifications-row:focus-visible,
+.admin-shell--warm .admin-notifications-mark-all:focus-visible,
+.admin-shell--warm .admin-notifications-pagination button:focus-visible { outline: 3px solid #d99197; outline-offset: 2px; }
+@media (max-width: 760px) {
+  .admin-shell--warm .admin-notifications-heading { min-height: 0; align-items: stretch; padding: 22px; }
+  .admin-shell--warm .admin-notifications-mark-all { width: 100%; min-height: 44px; }
+}
 .admin-sidebar-backdrop { display: none; }
 
 .admin-notification-menu { position: relative; flex: 0 0 auto; }

@@ -267,9 +267,7 @@ export function OrganizationFinancePage() {
         )}
       </section>
       <p className="organization-hint">
-        Danh sách hóa đơn toàn chuỗi chưa tải ở trình duyệt để tránh thiếu hoặc
-        sai phân trang. Mục này cần API tổng hợp có phân trang phía máy chủ
-        trước khi mở rộng.
+        Chọn một chi nhánh để xem chi tiết hóa đơn và thanh toán.
       </p>
     </OrganizationPageLayout>
   );

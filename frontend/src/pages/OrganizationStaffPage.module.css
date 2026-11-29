@@ -34,6 +34,28 @@
   color: #086c84;
 }
 
+:global(.admin-shell--warm) .tabs button {
+  border-color: #ead9d0;
+  background: #fffdfa;
+  color: #60323a;
+}
+
+:global(.admin-shell--warm) .tabs button small {
+  color: #806967;
+}
+
+:global(.admin-shell--warm) .tabs button:hover {
+  border-color: #c99191;
+  background: #fdf5f0;
+}
+
+:global(.admin-shell--warm) .tabs button.isActive {
+  border-color: #b66b72;
+  background: #f8eae4;
+  color: #873843;
+  box-shadow: inset 3px 0 #983e4a;
+}
+
 @media (max-width: 720px) {
   .tabs button {
     min-width: 0;

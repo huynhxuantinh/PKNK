@@ -6,3 +6,12 @@
 .pagination button:disabled { cursor: not-allowed; opacity: 0.45; }
 @media (max-width: 980px) { .filterGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 720px) { .filterGrid { grid-template-columns: 1fr; } }
+.filterGrid label { color: var(--admin-text); }
+.filterGrid input, .filterGrid select { border-color: var(--admin-border-strong); color: var(--admin-text); background: #fffdfa; }
+.pagination { color: var(--admin-muted); }
+.pagination button { border-color: var(--admin-border-strong); color: var(--admin-teal-700); }
+@media (max-width: 720px) {
+  .pagination { align-items: flex-start; flex-direction: column; gap: 10px; }
+  .pagination > div { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 8px; }
+  .pagination button { min-height: 40px; }
+}

@@ -810,3 +810,124 @@ a.clinic-detail-fact:hover strong {
     padding: 22px;
   }
 }
+
+/* Tông màu và bố cục đồng bộ với trang chủ DentaVie. */
+.clinic-detail-page {
+  --aurelia-ink: #402e2d;
+  --aurelia-body: #6c5b56;
+  --aurelia-blue: #a13c47;
+  --aurelia-blue-dark: #782d37;
+  --aurelia-cyan: #f2e1dc;
+  --aurelia-cyan-soft: #f9f2ec;
+  --aurelia-line: #e7d9d0;
+  --aurelia-navy: #522d33;
+  color: var(--aurelia-ink);
+  background: #fdfaf6;
+}
+.clinic-detail-page .site-header {
+  min-height: 86px;
+  padding-inline: max(24px, calc((100% - 1200px) / 2));
+  border-bottom: 1px solid #eee4dc;
+  background: #fdfaf6;
+  box-shadow: none;
+}
+.clinic-detail-page .brand { padding: 9px 0; }
+.clinic-detail-page .brand img {
+  width: 145px;
+  height: 39px;
+  object-fit: contain;
+  filter: brightness(0) saturate(100%) invert(19%) sepia(25%) saturate(2789%) hue-rotate(324deg) brightness(89%) contrast(92%);
+}
+.clinic-detail-page .main-nav a,
+.clinic-detail-page .auth-nav-link { color: #563631; }
+.clinic-detail-page .mobile-menu-btn span { background: #84232d; }
+.clinic-detail-page .clinic-detail-main { padding-top: 38px; }
+.clinic-detail-page .clinic-breadcrumb { margin-bottom: 25px; color: #8c7770; }
+.clinic-detail-page .clinic-breadcrumb a { color: #8d4650; }
+.clinic-detail-page .clinic-breadcrumb .current { color: #523c39; }
+.clinic-detail-page .clinic-detail-hero {
+  height: auto;
+  min-height: 420px;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+  border: 1px solid #eadbd0;
+  border-radius: 10px;
+  background: #f4e9df;
+  box-shadow: none;
+}
+.clinic-detail-page .clinic-detail-copy { padding: clamp(30px, 4vw, 54px); }
+.clinic-detail-page .clinic-detail-copy h1 {
+  margin: 14px 0 15px;
+  color: #552a31;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(36px, 4vw, 53px);
+  font-weight: 500;
+  letter-spacing: -.03em;
+}
+.clinic-detail-page .clinic-detail-address { max-width: 440px; color: #68544e; line-height: 1.75; }
+.clinic-detail-page .clinic-detail-facts { margin-top: 7px; border-color: #dfccc0; }
+.clinic-detail-page .clinic-detail-fact + .clinic-detail-fact { border-color: #dfccc0; }
+.clinic-detail-page .clinic-detail-fact small { color: #7e625a; }
+.clinic-detail-page .clinic-code-badge { background: #ead8cf; color: #823c43; }
+.clinic-detail-page .clinic-btn { min-height: 46px; border-radius: 4px; padding-inline: 22px; }
+.clinic-detail-page .clinic-btn.primary { background: #a13c47; }
+.clinic-detail-page .clinic-btn.primary:hover { background: #782d37; }
+.clinic-detail-page .clinic-btn.secondary { background: transparent; border-color: #c9aaa4; color: #782d37; }
+.clinic-detail-page .clinic-btn.secondary:hover { background: #fffaf6; }
+.clinic-detail-page .clinic-detail-image { min-height: 420px; background: #eadbd0; }
+.clinic-detail-page .clinic-detail-grid { margin-top: 28px; gap: 20px; }
+.clinic-detail-page .clinic-info-card,
+.clinic-detail-page .clinic-dentists-section,
+.clinic-detail-page .clinic-location-card {
+  border-color: #e9ded6;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: none;
+}
+.clinic-detail-page .clinic-info-card h2,
+.clinic-detail-page .clinic-dentists-section h2,
+.clinic-detail-page .clinic-location-card h2 { color: #552a31; }
+.clinic-detail-page .clinic-service-card,
+.clinic-detail-page .dentist-card { border-color: #ede2db; background: #fdfaf7; border-radius: 7px; }
+.clinic-detail-page .clinic-service-card:hover,
+.clinic-detail-page .dentist-card:hover { border-color: #d5b1a9; }
+.clinic-detail-page .service-price strong { color: #913b45; }
+.clinic-detail-page .clinic-hour-row { border-color: #f0e6df; }
+.clinic-detail-page .clinic-hour-row.today { background: #f9f1ec; }
+.clinic-detail-page .clinic-hours-note { color: #6c5b56; }
+.clinic-detail-page .dentist-avatar { border-color: #ead6cd; background: #f4e5df; color: #8d3640; }
+.clinic-detail-page .route-prompt-box,
+.clinic-detail-page .route-info-box { background: #f9f2ec; border-color: #eadbd0; }
+.clinic-detail-page .route-estimates,
+.clinic-detail-page .route-step-item { border-color: #eadbd0; }
+.clinic-detail-page .route-steps-container { border-color: #e2d2c9; }
+.clinic-detail-page .route-steps-toggle { border-color: #e2d2c9; }
+.clinic-detail-page .route-steps-toggle:hover { background: #f9f2ec; }
+.clinic-detail-page .clinic-detail-map-wrap { border-color: #e9ded6; border-radius: 10px; background: #f3e7dd; }
+.clinic-detail-page .site-footer { background: #522d33; color: #f4e6de; }
+.clinic-detail-page .footer-brand p,
+.clinic-detail-page .footer-main a,
+.clinic-detail-page .footer-main span { color: #e5d6ce; }
+.clinic-detail-page .footer-bottom { color: #d0b9af; }
+.clinic-detail-page :where(a, button):focus-visible { outline: 3px solid #a13c47; outline-offset: 3px; }
+@media (max-width: 900px) {
+  .clinic-detail-page .clinic-detail-hero { grid-template-columns: 1fr; min-height: 0; }
+  .clinic-detail-page .clinic-detail-image { height: 300px; min-height: 0; }
+}
+@media (max-width: 760px) {
+  .clinic-detail-page .site-header { min-height: 70px; padding-inline: 16px; }
+  .clinic-detail-page .brand img { width: 112px; height: 34px; }
+}
+@media (max-width: 640px) {
+  .clinic-detail-page .clinic-detail-main { padding-top: 20px; }
+  .clinic-detail-page .clinic-detail-copy { padding: 26px 22px; }
+  .clinic-detail-page .clinic-detail-copy h1 { font-size: 36px; }
+  .clinic-detail-page .clinic-detail-image { height: 230px; }
+  .clinic-detail-page .clinic-detail-fact + .clinic-detail-fact { border-top-color: #dfccc0; }
+  .clinic-detail-page .clinic-detail-grid { margin-top: 16px; gap: 16px; }
+}
+@media (max-width: 400px) {
+  .clinic-detail-page .site-header { gap: 6px; padding-inline: 12px; }
+  .clinic-detail-page .brand img { width: 96px; }
+  .clinic-detail-page .header-actions, .clinic-detail-page .auth-actions { gap: 5px; }
+  .clinic-detail-page .auth-nav-link { font-size: 10px; white-space: nowrap; }
+}

@@ -1,7 +1,10 @@
 import { Link } from 'react-router-dom'
 
 import { AuthBar } from '../auth/AuthBar'
+import { PublicFooter } from '../components/public/PublicFooter'
+import { PublicMobileNavigation } from '../components/public/PublicMobileNavigation'
 import { Seo } from '../seo/Seo'
+import './LegalPage.css'
 
 type LegalSection = {
   title: string
@@ -69,22 +72,34 @@ function LegalPage({
   path: string
   sections: LegalSection[]
 }) {
+  const isPrivacy = path === '/chinh-sach-bao-mat'
+  const sectionPrefix = isPrivacy ? 'bao-mat' : 'dieu-khoan'
+
   return (
-    <div className="site-shell legal-page">
+    <div className="site-shell legal-page legal-themed-page">
       <Seo title={`${title} | DentaVie`} description={description} path={path} />
       <header className="site-header site-header--scroll-nav">
         <Link className="brand" to="/" aria-label="Trang chủ DentaVie">
-          <img src="/branding/dentavie-logo-horizontal-color.png" alt="DentaVie" />
+          <img src="/branding/dentavie-logo-horizontal-white.png" alt="DentaVie" />
         </Link>
         <nav className="main-nav" aria-label="Điều hướng chính">
           <Link to="/">Trang chủ</Link>
           <Link to="/bang-gia">Bảng giá</Link>
           <Link to="/chinh-sach-bao-mat">Bảo mật</Link>
         </nav>
-        <AuthBar />
+        <div className="header-actions">
+          <AuthBar />
+          <PublicMobileNavigation links={[
+            { to: '/', label: 'Trang chủ' },
+            { to: '/bang-gia', label: 'Bảng giá' },
+            { to: '/ve-dentavie', label: 'Về DentaVie' },
+            { to: '/#chi-nhanh', label: 'Hệ thống chi nhánh' },
+          ]} />
+        </div>
       </header>
       <main className="legal-main">
         <header className="legal-hero">
+          <nav className="legal-breadcrumb" aria-label="Đường dẫn trang"><Link to="/">Trang chủ</Link><span aria-hidden="true">/</span><span>{title}</span></nav>
           <p className="eyebrow">{eyebrow}</p>
           <h1>{title}</h1>
           <p>{description}</p>
@@ -93,12 +108,13 @@ function LegalPage({
         <div className="legal-layout">
           <aside className="legal-summary">
             <strong>Nội dung chính</strong>
-            <p>Chúng tôi trình bày chính sách bằng ngôn ngữ rõ ràng để bạn biết dữ liệu và quyền của mình.</p>
+            <p>{isPrivacy ? 'Chúng tôi trình bày chính sách bằng ngôn ngữ rõ ràng để bạn biết dữ liệu và quyền của mình.' : 'Các nội dung dưới đây giúp bạn tìm hiểu những nguyên tắc khi sử dụng dịch vụ của DentaVie.'}</p>
+            <nav className="legal-section-links" aria-label={isPrivacy ? 'Các mục trong chính sách' : 'Các mục trong điều khoản'}>{sections.map((section, index) => <a key={section.title} href={`#${sectionPrefix}-${index + 1}`}>{section.title}</a>)}</nav>
             <a href="mailto:contact@dentavie.id.vn">contact@dentavie.id.vn</a>
           </aside>
           <article className="legal-content">
-            {sections.map((section) => (
-              <section key={section.title}>
+            {sections.map((section, index) => (
+              <section key={section.title} id={`${sectionPrefix}-${index + 1}`}>
                 <h2>{section.title}</h2>
                 {section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
                 {section.items && <ul>{section.items.map((item) => <li key={item}>{item}</li>)}</ul>}
@@ -111,6 +127,7 @@ function LegalPage({
           <Link to="/dieu-khoan-su-dung">Điều khoản sử dụng</Link>
         </nav>
       </main>
+      <PublicFooter />
     </div>
   )
 }

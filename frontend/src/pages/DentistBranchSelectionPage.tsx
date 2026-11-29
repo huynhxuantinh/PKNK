@@ -8,6 +8,7 @@ import { activeBranchIdsForRole, hasActiveRole } from '../auth/roles'
 import { Seo } from '../seo/Seo'
 import type { BranchDetail } from '../types/api'
 import './DentistLegacy.css'
+import './DentistBranchSelectionPage.css'
 
 export function DentistBranchSelectionPage() {
   const { isAuthenticated, user } = useAuth()
@@ -39,7 +40,7 @@ export function DentistBranchSelectionPage() {
     <div className="dentist-page dentist-branch-selection-page">
       <Seo title="Chọn chi nhánh làm việc | DentaVie" description="Chọn chi nhánh làm việc để vào khu vực nha sĩ." path="/bac-si/chon-chi-nhanh" noIndex />
       <header className="dentist-header">
-        <Link className="brand" to="/" aria-label="Trang chủ DentaVie"><img src="/branding/dentavie-logo-horizontal-color.png" alt="DentaVie" /></Link>
+        <Link className="brand" to="/" aria-label="Trang chủ DentaVie"><img src="/branding/dentavie-logo-horizontal-white.png" alt="DentaVie" /></Link>
         <div className="dentist-header-context"><span>Khu vực chuyên môn</span><strong>Nha sĩ</strong></div>
         <AuthBar />
       </header>
@@ -48,7 +49,9 @@ export function DentistBranchSelectionPage() {
         <h1>Chọn chi nhánh làm việc</h1>
         <p className="dentist-branch-selection-copy">Bạn đang được phân công tại {branchIds.length} chi nhánh. Chọn nơi để bắt đầu ca làm việc.</p>
         {error && <div className="app-error" role="alert">{error}</div>}
-        {!branches ? <div className="dentist-branch-select-loading">Đang tải chi nhánh được phân công...</div> : branches.length === 0 ? (
+        {branchIds.length === 0 ? (
+          <div className="dentist-branch-select-loading">Chưa có chi nhánh làm việc được phân công.</div>
+        ) : !branches ? <div className="dentist-branch-select-loading">Đang tải chi nhánh được phân công...</div> : branches.length === 0 ? (
           <div className="dentist-branch-select-loading">Chưa có chi nhánh làm việc được phân công.</div>
         ) : (
           <div className="dentist-branch-select-grid">
