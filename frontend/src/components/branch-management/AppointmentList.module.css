@@ -309,3 +309,16 @@
     grid-template-columns: 1fr;
   }
 }
+
+.root :global(.appointment-list__actions .is-detail) { border-color: var(--admin-border-strong); color: var(--admin-teal-700); }
+.root :global(.appointment-list__actions .is-quiet) { background: var(--admin-teal-100); }
+.root :global(.appointment-list__patient em) { color: var(--admin-muted); }
+.loading { border-color: var(--admin-border-strong); background: #fffdfa; color: var(--admin-muted); }
+.drawer > header, .drawer section { border-color: var(--admin-border); }
+.drawer h2, .drawer dd { color: var(--admin-navy-900); }
+.drawer h3 { color: var(--admin-teal-700); }
+.drawer dt, .drawerHint, .drawerStatus > span { color: var(--admin-muted); }
+.drawerStatus { border-color: var(--admin-border); background: #fffaf7; }
+.drawerNote { background: #fdf5f0; color: var(--admin-text); }
+.scrollHint { display: none; margin: 0; color: var(--admin-muted); font-size: 11px; line-height: 1.5; }
+@media (max-width: 760px) { .scrollHint { display: block; } }

@@ -120,6 +120,7 @@ export function AppointmentList({
         </label>
         <small>{rows.length} lịch phù hợp</small>
       </div>
+      {rows.length > 0 && <p className={styles.scrollHint}>Vuốt ngang để xem đầy đủ thông tin và thao tác.</p>}
       <DataTable
         rows={rows}
         rowKey={(item) => item.public_code}

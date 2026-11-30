@@ -289,3 +289,92 @@
     height: 210px;
   }
 }
+
+/* Bảng màu riêng cho trang giới thiệu, đồng bộ với trang chủ. */
+.page {
+  --aurelia-ink: #402e2d;
+  --aurelia-heading: #552a31;
+  --aurelia-body: #6c5b56;
+  --aurelia-blue: #a13c47;
+  --aurelia-blue-dark: #782d37;
+  --aurelia-cyan: #f2e1dc;
+  --aurelia-cyan-soft: #f9f2ec;
+  --aurelia-line: #e7d9d0;
+  --aurelia-navy: #522d33;
+  color: var(--aurelia-ink);
+  background: #fdfaf6;
+}
+.page :global(.site-header) {
+  min-height: 86px;
+  padding-inline: max(24px, calc((100% - 1200px) / 2));
+  border-bottom: 1px solid #eee4dc;
+  background: #fdfaf6;
+  box-shadow: none;
+}
+.page :global(.brand) { padding: 9px 0; }
+.page :global(.brand img) {
+  width: 145px;
+  height: 39px;
+  object-fit: contain;
+  filter: brightness(0) saturate(100%) invert(19%) sepia(25%) saturate(2789%) hue-rotate(324deg) brightness(89%) contrast(92%);
+}
+.page :global(.main-nav a),
+.page :global(.auth-nav-link) { color: #563631; }
+.page :global(.mobile-menu-btn span) { background: #84232d; }
+.page :global(.about-hero) {
+  min-height: 560px;
+  padding-block: 70px;
+  background: #f4e9df;
+}
+.page :global(.eyebrow) { color: #913b45; }
+.page :global(.about-hero h1) {
+  color: #552a31;
+  font-family: 'Times New Roman', serif;
+  font-size: clamp(42px, 4.5vw, 64px);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: normal;
+}
+.page :global(.about-hero-copy > p:not(.eyebrow)) { color: #68544e; font-size: 15px; line-height: 1.85; }
+.page :global(.about-intro-actions) { margin-top: 30px; }
+.page :global(.about-intro-actions .button) { min-height: 50px; padding-inline: 22px; border-radius: 4px; }
+.page :global(.about-intro-actions .button-primary) { border-color: #a13c47; background: #a13c47; color: #fff; }
+.page :global(.about-intro-actions .button-primary:hover) { background: #782d37; }
+.page :global(.about-intro-actions .button-secondary) { border: 1px solid #c9aaa4; background: transparent; color: #782d37; }
+.page :global(.about-intro-actions .button-secondary:hover) { background: #fffaf6; }
+.page :global(.about-intro-visual) { border-color: #e5d3c7; border-radius: 180px 180px 8px 8px; background: #eadbd0; }
+.page :global(.about-intro-visual img) { filter: sepia(.08) saturate(.9); }
+.page :global(.about-intro-visual figcaption) { left: auto; right: 0; bottom: 24px; border: 0; border-left: 3px solid #a13c47; border-radius: 0; background: #fffdf9; }
+.page :global(.about-section-heading h2) { color: #552a31; }
+.page :global(.about-value-card) { border-color: #ecdfd7; border-radius: 8px; background: #fff; }
+.page :global(.about-value-card > span) { color: #a13c47; }
+.page :global(.about-value-card h3) { color: #552a31; }
+.page :global(.about-recognition-card) { border-color: #ecdfd7; border-radius: 8px; box-shadow: none; }
+.page :global(.about-recognition-card:hover) { box-shadow: 0 12px 28px #6b373017; }
+.page :global(.about-recognition-image) { border-color: #eee2da; background: #f8f0e9; }
+.page :global(.about-recognition-card h3) { color: #552a31; }
+.page :global(.site-footer) { background: #522d33; color: #f4e6de; }
+.page :global(.footer-brand p),
+.page :global(.footer-main a),
+.page :global(.footer-main span) { color: #e5d6ce; }
+.page :global(.footer-bottom) { color: #d0b9af; }
+.page :global(:where(a, button):focus-visible) { outline: 3px solid #a13c47; outline-offset: 3px; }
+@media (max-width: 900px) {
+  .page :global(.about-hero) { min-height: 0; padding-block: 52px; }
+}
+@media (max-width: 760px) {
+  .page :global(.site-header) { min-height: 70px; padding-inline: 16px; }
+  .page :global(.brand img) { width: 112px; height: 34px; }
+}
+@media (max-width: 600px) {
+  .page :global(.about-hero) { padding: 42px 20px; }
+  .page :global(.about-hero h1) { font-size: clamp(36px, 10vw, 46px); }
+  .page :global(.about-intro-visual) { height: 260px; }
+  .page :global(.about-intro-actions .button) { flex: 1 1 auto; }
+}
+@media (max-width: 400px) {
+  .page :global(.site-header) { gap: 6px; padding-inline: 12px; }
+  .page :global(.brand img) { width: 96px; }
+  .page :global(.header-actions), .page :global(.auth-actions) { gap: 5px; }
+  .page :global(.auth-nav-link) { font-size: 10px; white-space: nowrap; }
+}

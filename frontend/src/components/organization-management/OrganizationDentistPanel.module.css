@@ -35,6 +35,19 @@
 .detailActions button { padding: 0.55rem 0.8rem; border: 1px solid #cbdfe7; border-radius: 8px; background: #fff; color: #087c9d; font: inherit; font-size: 0.76rem; font-weight: 750; cursor: pointer; }
 .detailActions :global(.is-danger) { border-color: #ecc8c4; color: #b3423b; }
 
+:global(.admin-shell--warm) .toolbar { border-color: #ead9d0; background: #fcf6f1; }
+:global(.admin-shell--warm) .toolbar label { color: #60323a; }
+:global(.admin-shell--warm) .toolbar input,
+:global(.admin-shell--warm) .toolbar select { border-color: #dfc2bd; color: #4f2830; }
+:global(.admin-shell--warm) .toolbar small { color: #806967; }
+:global(.admin-shell--warm) .detailPanel { border-color: #ead9d0; background: #fffaf7; }
+:global(.admin-shell--warm) .detailPanel h3,
+:global(.admin-shell--warm) .detailPanel dd { color: #4f2830; overflow-wrap: anywhere; }
+:global(.admin-shell--warm) .detailPanel header p,
+:global(.admin-shell--warm) .detailPanel dt { color: #806967; }
+:global(.admin-shell--warm) .detailPanel header button,
+:global(.admin-shell--warm) .detailActions button:not(:global(.is-danger)) { border-color: #dfc2bd; color: #983e4a; }
+
 @media (max-width: 720px) {
   .toolbar { align-items: stretch; padding: 0.8rem; }
   .toolbar label, .toolbar label:nth-child(2) { flex-basis: 100%; max-width: none; }

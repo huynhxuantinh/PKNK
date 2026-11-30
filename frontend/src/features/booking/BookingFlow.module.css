@@ -5,7 +5,7 @@
 .stateMessage {
   margin: 0;
   padding: 22px;
-  background: #f6f9f8;
+  background: #fbf4ef;
   color: var(--muted);
   text-align: center;
 }
@@ -15,7 +15,7 @@
   height: 12px;
   margin-right: 8px;
   display: inline-block;
-  border: 2px solid #a7cfca;
+  border: 2px solid #e7c9c2;
   border-top-color: var(--primary);
   border-radius: 50%;
   animation: spin 0.7s linear infinite;
@@ -861,10 +861,10 @@
   max-width: 760px;
   margin: 80px auto;
   padding: 32px;
-  border: 1px solid #d8e8ec;
+  border: 1px solid #e9ddd5;
   border-radius: 18px;
   background: #fff;
-  color: #102b3a;
+  color: #402e2d;
   text-align: center;
 }
 .blocked h2 {
@@ -873,7 +873,7 @@
 .blocked a {
   display: inline-block;
   margin-top: 12px;
-  color: #078aaa;
+  color: #913b45;
   font-weight: 700;
 }
 

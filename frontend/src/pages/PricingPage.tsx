@@ -63,7 +63,7 @@ export function PricingPage() {
       <header className="site-header">
         <Link className="brand" to="/" aria-label="Trang chủ DentaVie">
           <img
-            src="/branding/dentavie-logo-horizontal-color.png"
+            src="/branding/dentavie-logo-horizontal-white.png"
             alt="DentaVie"
           />
         </Link>
@@ -158,6 +158,7 @@ export function PricingPage() {
             <button
               className={activeCategory === "all" ? "active" : ""}
               type="button"
+              aria-pressed={activeCategory === "all"}
               onClick={() => setActiveCategory("all")}
             >
               Tất cả
@@ -167,6 +168,7 @@ export function PricingPage() {
                 className={activeCategory === group.id ? "active" : ""}
                 type="button"
                 key={group.id}
+                aria-pressed={activeCategory === group.id}
                 onClick={() => setActiveCategory(group.id)}
               >
                 {group.title}
