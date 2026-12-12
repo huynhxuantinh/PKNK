@@ -26,7 +26,7 @@ export function AuthShell({
         path={seoPath}
         noIndex
       />
-      <main className={`auth-page${["/dang-nhap", "/dang-ky", "/xac-minh-email", "/verify-email", "/quen-mat-khau", "/reset-password", "/accept-invitation"].includes(seoPath) ? " auth-warm-page" : ""}`}>
+      <main className="auth-page">
         <section className="auth-page-aside">
           <Link to="/" aria-label="Về trang chủ DentaVie">
             <img
@@ -314,7 +314,6 @@ export function EmailVerificationPendingPage() {
   const [email, setEmail] = useState(
     searchParams.get("email") || user?.email || "",
   );
-  const [showEmailInput] = useState(() => !searchParams.get("email") && !user?.email);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
@@ -357,9 +356,9 @@ export function EmailVerificationPendingPage() {
           Nếu thông tin hợp lệ, liên kết xác minh sẽ được gửi tới email bạn đã
           cung cấp. Mở liên kết trong email để kích hoạt chức năng đặt lịch.
         </p>
-        {message && <p className="auth-page-message" role="status">{message}</p>}
+        {message && <p className="auth-page-message">{message}</p>}
         {error && <AuthFormError message={error} />}
-        {!showEmailInput ? (
+        {email ? (
           <button
             className="auth-submit"
             type="button"
@@ -448,7 +447,7 @@ export function VerifyEmailPage() {
       seoPath="/verify-email"
     >
       {isSuccess ? (
-        <div className="auth-page-success auth-result-panel is-success" role="status">
+        <div className="auth-page-success">
           <span>✓</span>
           <strong>Xác minh thành công</strong>
           <p>{message}</p>
@@ -459,7 +458,7 @@ export function VerifyEmailPage() {
           </Link>
         </div>
       ) : !token ? (
-        <div className="auth-page-success auth-result-panel is-error" role="alert">
+        <div className="auth-page-success">
           <span>!</span>
           <strong>Liên kết xác minh không hợp lệ hoặc đã hết hạn</strong>
           <p>Hãy yêu cầu một email xác minh mới để tiếp tục kích hoạt tài khoản.</p>
@@ -546,7 +545,7 @@ export function ForgotPasswordPage() {
       seoPath="/quen-mat-khau"
     >
       {message ? (
-        <div className="auth-page-success auth-result-panel is-success" role="status">
+        <div className="auth-page-success">
           <span>✓</span>
           <strong>Kiểm tra hộp thư của bạn</strong>
           <p>{message}</p>
@@ -634,14 +633,14 @@ export function ResetPasswordPage() {
       seoPath="/reset-password"
     >
       {message ? (
-        <div className="auth-page-success auth-result-panel is-success" role="status">
+        <div className="auth-page-success">
           <span>✓</span>
           <strong>Đã đổi mật khẩu</strong>
           <p>{message}</p>
           <Link to={loginPath}>Đăng nhập ngay</Link>
         </div>
       ) : !token ? (
-        <div className="auth-page-success auth-result-panel is-error" role="alert">
+        <div className="auth-page-success">
           <span>!</span>
           <strong>Liên kết đặt lại mật khẩu không hợp lệ hoặc đã hết hạn</strong>
           <p>Hãy yêu cầu một liên kết mới để tiếp tục đặt lại mật khẩu.</p>

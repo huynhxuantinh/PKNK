@@ -8,4 +8,3 @@
 .slots > div { display: flex; flex-wrap: wrap; gap: 8px; }
 .slots button { min-width: 70px; padding: 8px; border: 1px solid #9ecfdb; border-radius: 7px; background: #fff; color: var(--admin-teal-700); font-size: 12px; font-weight: 800; }
 .slots button:hover:not(:disabled) { border-color: var(--admin-teal-700); background: var(--admin-teal-100); }
-.slots button { border-color: var(--admin-border-strong); }

@@ -319,100 +319,6 @@
   color: #087f63;
   font-size: 11px;
 }
-
-/* Giao diện tài khoản theo bảng màu đỏ và be của DentaVie. */
-.auth-warm-page {
-  --aurelia-ink: #402e2d;
-  --aurelia-heading: #552a31;
-  --aurelia-body: #6c5b56;
-  --aurelia-blue: #a13c47;
-  --aurelia-blue-dark: #782d37;
-  --aurelia-line: #e7d9d0;
-  grid-template-columns: minmax(360px, .92fr) minmax(520px, 1.08fr);
-  background: #fdfaf6;
-}
-.auth-warm-page .auth-page-aside {
-  background: linear-gradient(155deg, rgba(82, 45, 51, .95), rgba(120, 45, 55, .83)), url('/images/branches/quan-1.jpg') center / cover;
-}
-.auth-warm-page .auth-page-aside::after { border-color: #ffffff24; box-shadow: 0 0 0 65px #ffffff09, 0 0 0 130px #ffffff06; }
-.auth-warm-page .auth-page-aside > div > span { color: #efc9c1; }
-.auth-warm-page .auth-page-aside h1 {
-  font-family: 'Times New Roman', serif;
-  font-size: clamp(42px, 4.3vw, 62px);
-  font-weight: 400;
-  line-height: 1.12;
-  letter-spacing: normal;
-}
-.auth-warm-page .auth-page-aside p { color: #f1e4dc; font-size: 14px; }
-.auth-warm-page .auth-page-aside > small { color: #e3c9c1; font-size: 11px; }
-.auth-warm-page .auth-page-content { padding-inline: 32px; }
-.auth-warm-page .auth-page-card { width: min(100%, 450px); }
-.auth-warm-page .auth-back-link { color: #913b45; font-size: 12px; }
-.auth-warm-page .auth-page-heading { margin: 42px 0 32px; }
-.auth-warm-page .auth-page-heading h2 {
-  color: #552a31;
-  font-family: 'Times New Roman', serif;
-  font-size: 43px;
-  font-weight: 400;
-  letter-spacing: normal;
-}
-.auth-warm-page .auth-page-heading p { color: #6c5b56; font-size: 13px; }
-.auth-warm-page .auth-page-form { gap: 20px; }
-.auth-warm-page .auth-page-form label { color: #563f3b; font-size: 12px; }
-.auth-warm-page .auth-page-form input:not([type="checkbox"]) {
-  min-height: 52px;
-  border-color: #dfcfc5;
-  border-radius: 5px;
-  background: #fff;
-  color: #402e2d;
-  font-size: 14px;
-}
-.auth-warm-page .auth-page-form input:not([type="checkbox"]):focus {
-  border-color: #a13c47;
-  box-shadow: 0 0 0 4px #a13c471a;
-}
-.auth-warm-page .auth-consent { color: #6c5b56 !important; font-size: 12px !important; line-height: 1.65; }
-.auth-warm-page .auth-consent input { accent-color: #a13c47; }
-.auth-warm-page .auth-consent a { color: #913b45; }
-.auth-warm-page .auth-password-field button { color: #806a62; }
-.auth-warm-page .auth-password-field button:hover { background: #f9f2ec; color: #782d37; }
-.auth-warm-page .auth-submit { min-height: 52px; border-radius: 5px; background: #a13c47; font-size: 13px; }
-.auth-warm-page .auth-submit:not(:disabled):hover { background: #782d37; }
-.auth-warm-page .auth-password-actions a, .auth-warm-page .auth-switch a { color: #913b45; font-size: 12px; }
-.auth-warm-page .auth-switch { color: #6c5b56; font-size: 12px; }
-.auth-warm-page .auth-page-message { background: #f5e8e1; color: #70434a; }
-.auth-warm-page .auth-verification-pending,
-.auth-warm-page .auth-result-panel {
-  padding: 28px 24px;
-  border: 1px solid #eadbd0;
-  border-radius: 8px;
-  background: #fff;
-}
-.auth-warm-page .auth-verification-pending > span { width: 56px; height: 56px; background: #f4e5df; color: #913b45; }
-.auth-warm-page .auth-verification-pending > strong { color: #552a31; font-size: 18px; }
-.auth-warm-page .auth-verification-pending > p { color: #6c5b56; font-size: 13px; line-height: 1.75; }
-.auth-warm-page .auth-verification-pending .auth-page-message { color: #70434a; }
-.auth-warm-page .auth-verification-pending .auth-page-form { width: min(100%, 320px); text-align: left; }
-.auth-warm-page .auth-verification-pending .auth-page-form .auth-submit { width: 100%; }
-.auth-warm-page .auth-result-panel > span { width: 56px; height: 56px; background: #edf5ed; color: #397451; }
-.auth-warm-page .auth-result-panel.is-error > span { background: #f5e4df; color: #913b45; }
-.auth-warm-page .auth-result-panel > strong { color: #552a31; font-size: 18px; line-height: 1.45; }
-.auth-warm-page .auth-result-panel > p { color: #6c5b56; font-size: 13px; line-height: 1.75; }
-.auth-warm-page .auth-result-panel > a { margin-top: 6px; padding: 12px 18px; border-radius: 5px; background: #a13c47; color: #fff; }
-.auth-warm-page .auth-result-panel > a:hover { background: #782d37; text-decoration: none; }
-.auth-warm-page .password-hint { color: #806a62; font-size: 11px; }
-.auth-warm-page :where(a, button):focus-visible { outline: 3px solid #a13c47; outline-offset: 3px; }
-@media (max-width: 900px) {
-  .auth-warm-page { grid-template-columns: 1fr; }
-  .auth-warm-page .auth-page-aside { min-height: 180px; }
-  .auth-warm-page .auth-page-content { padding-block: 45px 70px; }
-}
-@media (max-width: 560px) {
-  .auth-warm-page .auth-page-aside { min-height: 150px; }
-  .auth-warm-page .auth-page-content { padding: 32px 20px 55px; }
-  .auth-warm-page .auth-page-heading { margin: 30px 0 25px; }
-  .auth-warm-page .auth-page-heading h2 { font-size: 36px; }
-}
 .auth-verification-pending .auth-page-error {
   max-width: 360px;
 }
@@ -509,16 +415,6 @@
   border-radius: 50%;
   animation: invitation-spin 0.8s linear infinite;
 }
-.auth-warm-page .invitation-panel { border-color: #eadbd0; border-radius: 8px; background: #fff; }
-.auth-warm-page .invitation-panel strong, .auth-warm-page .invitation-success strong { color: #552a31; overflow-wrap: anywhere; }
-.auth-warm-page .invitation-panel p, .auth-warm-page .invitation-state p { color: #6c5b56; font-size: 13px; }
-.auth-warm-page .invitation-details { padding: 15px; border-radius: 5px; background: #f9f2ec; }
-.auth-warm-page .invitation-details p { overflow-wrap: anywhere; }
-.auth-warm-page .invitation-mark { background: #f4e5df; color: #913b45; }
-.auth-warm-page .invitation-primary-link { border-radius: 5px; background: #a13c47; }
-.auth-warm-page .invitation-primary-link:hover { background: #782d37; }
-.auth-warm-page .invitation-secondary-link { border-color: #dfcfc5; border-radius: 5px; color: #782d37 !important; }
-.auth-warm-page .invitation-loader { border-color: #f0e4dc; border-top-color: #a13c47; }
 @keyframes invitation-spin {
   to {
     transform: rotate(360deg);
@@ -640,68 +536,6 @@
 .security-actions a:hover {
   border-color: var(--primary);
   background: #effbfe;
-}
-
-/* Trang đổi mật khẩu, tách biệt với các màn hình tài khoản khác. */
-.security-page {
-  --aurelia-ink: #402e2d;
-  --aurelia-body: #6c5b56;
-  --aurelia-blue: #a13c47;
-  --aurelia-blue-dark: #782d37;
-  --aurelia-line: #e7d9d0;
-  min-height: 100vh;
-  background: #fdfaf6;
-  color: #402e2d;
-}
-.security-page .site-header {
-  min-height: 86px;
-  padding-inline: max(24px, calc((100% - 1200px) / 2));
-  border-bottom: 1px solid #eee4dc;
-  background: #fdfaf6;
-  box-shadow: none;
-}
-.security-page .brand { padding: 9px 0; }
-.security-page .brand img {
-  width: 145px;
-  height: 39px;
-  object-fit: contain;
-  filter: brightness(0) saturate(100%) invert(19%) sepia(25%) saturate(2789%) hue-rotate(324deg) brightness(89%) contrast(92%);
-}
-.security-page .main-nav a, .security-page .auth-user-summary { color: #563631; }
-.security-page .mobile-menu-btn span { background: #84232d; }
-.security-page .security-main { width: min(980px, calc(100% - 40px)); padding: 80px 0 100px; }
-.security-page .security-card { border: 1px solid #e9ddd5; border-radius: 10px; box-shadow: none; }
-.security-page .security-card-intro {
-  padding: 48px;
-  background: linear-gradient(155deg, rgba(82, 45, 51, .97), rgba(120, 45, 55, .86)), url('/images/branches/quan-1.jpg') center / cover;
-}
-.security-page .security-card-intro > span { border-color: #ffffff55; background: #ffffff0d; color: #f6e8e1; }
-.security-page .security-card-intro .eyebrow { color: #efc9c1; }
-.security-page .security-card-intro h1 { font-family: 'Times New Roman', serif; font-size: 43px; font-weight: 400; letter-spacing: normal; }
-.security-page .security-card-intro > p:last-child { color: #f1e4dc; font-size: 13px; line-height: 1.8; }
-.security-page .security-form { padding: 48px; gap: 20px; }
-.security-page .security-form label { color: #563f3b; font-size: 12px; }
-.security-page .security-form input { min-height: 52px; border-color: #dfcfc5; border-radius: 5px; background: #fff; color: #402e2d; font-size: 14px; }
-.security-page .security-form input:focus { border-color: #a13c47; box-shadow: 0 0 0 4px #a13c471a; }
-.security-page .security-actions button { min-height: 49px; border-radius: 5px; background: #a13c47; }
-.security-page .security-actions button:hover:not(:disabled) { background: #782d37; }
-.security-page .security-actions a { min-height: 49px; border-color: #d8c6bd; border-radius: 5px; color: #782d37; }
-.security-page .security-actions a:hover { border-color: #c7a49e; background: #f9f2ec; }
-.security-page :where(a, button):focus-visible { outline: 3px solid #a13c47; outline-offset: 3px; }
-@media (max-width: 760px) {
-  .security-page .site-header { min-height: 70px; padding-inline: 16px; }
-  .security-page .brand img { width: 112px; height: 34px; }
-  .security-page .security-main { padding: 42px 0 64px; }
-}
-@media (max-width: 640px) {
-  .security-page .security-main { width: calc(100% - 24px); }
-  .security-page .security-card-intro, .security-page .security-form { padding: 26px 22px; }
-  .security-page .security-card-intro h1 { font-size: 36px; }
-}
-@media (max-width: 400px) {
-  .security-page .site-header { gap: 6px; padding-inline: 12px; }
-  .security-page .brand img { width: 96px; }
-  .security-page .header-actions { gap: 5px; }
 }
 
 @media (max-width: 900px) {

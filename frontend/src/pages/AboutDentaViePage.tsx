@@ -65,7 +65,7 @@ export function AboutDentaViePage() {
       <header className="site-header">
         <Link className="brand" to="/" aria-label="Trang chủ DentaVie">
           <img
-            src="/branding/dentavie-logo-horizontal-white.png"
+            src="/branding/dentavie-logo-horizontal-color.png"
             alt="DentaVie"
           />
         </Link>
@@ -113,8 +113,7 @@ export function AboutDentaViePage() {
             <img
               src="/images/services/general-dentistry.jpg"
               alt="Hình minh họa một buổi thăm khám nha khoa"
-              loading="eager"
-              fetchPriority="high"
+              loading="lazy"
               decoding="async"
             />
             <figcaption>

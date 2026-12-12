@@ -129,10 +129,7 @@ export function BranchReportsPage() {
     }
   }, [branchId, load]);
 
-  useEffect(() => () => {
-    reportAbortRef.current?.abort();
-    loadedBranchRef.current = null;
-  }, []);
+  useEffect(() => () => reportAbortRef.current?.abort(), []);
 
   if (!canAccessArea(user, "MANAGEMENT")) {
     return <Navigate to="/quan-ly-chi-nhanh" replace />;
@@ -164,11 +161,7 @@ export function BranchReportsPage() {
         >
           ← Quay lại quản lý chi nhánh
         </Link>
-        <header className={styles.hero}>
-          <p>Báo cáo vận hành</p>
-          <h1>Báo cáo chi nhánh</h1>
-          <p>{branchName} · Theo dõi doanh thu, lịch hẹn và hiệu suất sử dụng ghế.</p>
-        </header>
+        <h1>Báo cáo chi nhánh</h1>
         <div className="branch-management-filters">
           <button
             className="branch-report-print-button"
