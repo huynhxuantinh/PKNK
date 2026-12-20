@@ -83,3 +83,8 @@
     margin: 0;
   }
 }
+
+.toolbar { border-color: var(--admin-border); background: #fcf6f1; }
+.toolbar label, .toolbar small, .branchCell small { color: var(--admin-muted); }
+.toolbar input, .toolbar select { border-color: var(--admin-border-strong); background: #fffdfa; color: var(--admin-text); }
+.branchCell strong { color: var(--admin-navy-900); }

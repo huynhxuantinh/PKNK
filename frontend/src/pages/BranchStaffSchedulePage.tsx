@@ -537,6 +537,7 @@ export function BranchStaffSchedulePage() {
               + Thêm ca làm
             </AdminButton>
           </header>
+          {displayedShifts.length > 0 && <p className="branch-staff-page__scroll-hint">Vuốt ngang để xem đầy đủ thông tin và thao tác.</p>}
           <DataTable
             rows={displayedShifts}
             rowKey={(item) => item.id_work_shift}
@@ -650,6 +651,7 @@ export function BranchStaffSchedulePage() {
           <p className="branch-staff-page__hint">
             Hệ thống sẽ từ chối lịch nghỉ trùng lịch khám đang hoạt động.
           </p>
+          {filteredOffs.length > 0 && <p className="branch-staff-page__scroll-hint">Vuốt ngang để xem đầy đủ thông tin và thao tác.</p>}
           <DataTable
             rows={filteredOffs}
             rowKey={(item) => item.id_time_off}

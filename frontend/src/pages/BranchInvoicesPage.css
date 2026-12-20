@@ -1,0 +1,96 @@
+.admin-shell--warm .invoice-management-page { background: #fcf8f4; color: var(--admin-text); }
+.invoice-management-page .staff-schedule-back,
+.invoice-management-page .invoice-list-header .eyebrow { color: var(--admin-teal-700); }
+.invoice-management-page .invoice-management-heading { background: linear-gradient(115deg, #562d35, #913d49); }
+.invoice-management-page .invoice-management-heading > div > span,
+.invoice-management-page .invoice-management-heading p { color: #f5dcd7; }
+.invoice-management-page .invoice-heading-actions > button { border: 1px solid #e6c4bc; background: #fffdfa; color: #893944; }
+.invoice-management-page .invoice-section-heading h2,
+.invoice-management-page .invoice-panel-heading h2,
+.invoice-management-page .invoice-list-panel .invoice-list-header h2,
+.invoice-management-page .invoice-process-panel h2,
+.invoice-management-page .invoice-kpi-grid strong,
+.invoice-management-page .invoice-ready-main strong,
+.invoice-management-page .invoice-queue-panel .invoice-ready-action strong,
+.invoice-management-page .invoice-issued-identity strong,
+.invoice-management-page .invoice-issued-total strong,
+.invoice-management-page .invoice-process-panel li strong,
+.invoice-management-page .invoice-review-list article strong { color: var(--admin-navy-900); }
+.invoice-management-page .invoice-kicker { color: var(--admin-teal-700); }
+.invoice-management-page .invoice-section-heading > small,
+.invoice-management-page .invoice-panel-heading p,
+.invoice-management-page .invoice-kpi-grid small,
+.invoice-management-page .invoice-kpi-grid p,
+.invoice-management-page .invoice-ready-main span,
+.invoice-management-page .invoice-ready-main small,
+.invoice-management-page .invoice-ready-main p,
+.invoice-management-page .invoice-issued-identity small,
+.invoice-management-page .invoice-issued-total small,
+.invoice-management-page .invoice-process-panel li p,
+.invoice-management-page .invoice-review-list small,
+.invoice-management-page .invoice-queue-message { color: var(--admin-muted); }
+.invoice-management-page .invoice-kpi-grid > article,
+.invoice-management-page .invoice-queue-panel,
+.invoice-management-page .invoice-process-panel,
+.invoice-management-page .invoice-list-panel,
+.invoice-management-page .invoice-review-panel { border-color: var(--admin-border); box-shadow: var(--admin-shadow-sm); }
+.invoice-management-page .invoice-kpi-icon.is-blue,
+.invoice-management-page .invoice-patient-avatar,
+.invoice-management-page .invoice-process-panel h2 span,
+.invoice-management-page .invoice-process-panel li > b { background: #f6e9e4; color: var(--admin-teal-700); border-color: var(--admin-border); }
+.invoice-management-page .invoice-queue-tabs,
+.invoice-management-page .invoice-view-all,
+.invoice-management-page .invoice-ready-filters { background: #fcf4ef; border-color: var(--admin-border); }
+.invoice-management-page .invoice-queue-tabs button { color: var(--admin-muted); }
+.invoice-management-page .invoice-queue-tabs button.is-active { color: var(--admin-teal-700); }
+.invoice-management-page .invoice-ready-filters label,
+.invoice-management-page .invoice-list-panel .invoice-list-header > form label { color: var(--admin-muted); }
+.invoice-management-page .invoice-ready-filters input,
+.invoice-management-page .invoice-list-panel .invoice-list-header > form input,
+.invoice-management-page .invoice-list-panel .invoice-list-header > form select { border-color: var(--admin-border-strong); background: #fffdfa; color: var(--admin-text); }
+.invoice-management-page .invoice-queue-panel form.invoice-ready-filters > button[type="submit"] { min-height: 38px; padding: 8px 16px; border: 1px solid var(--admin-teal-700); border-radius: 8px; background: var(--admin-teal-700); color: #fff; font: inherit; font-size: 12px; font-weight: 800; cursor: pointer; }
+.invoice-management-page .invoice-queue-panel form.invoice-ready-filters > button[type="submit"]:hover { background: #77303b; }
+.invoice-management-page .invoice-list-header form > button[type="submit"] { background: var(--admin-teal-700); color: #fff; }
+.invoice-management-page .invoice-management-card h3,
+.invoice-management-page .invoice-management-card > strong { color: var(--admin-navy-900); }
+.invoice-management-page .invoice-management-card p,
+.invoice-management-page .invoice-management-card small { color: var(--admin-muted); }
+.invoice-management-page .invoice-management-card > button { border-color: var(--admin-border-strong); color: var(--admin-teal-700); }
+.invoice-management-page .invoice-status.is-issued { background: #f6e9e4; color: var(--admin-teal-700); }
+.invoice-management-page .invoice-ready-list article,
+.invoice-management-page .invoice-issued-queue article,
+.invoice-management-page .invoice-review-list article,
+.invoice-management-page .invoice-list-panel > .invoice-list-header,
+.invoice-management-page .invoice-list-panel .invoice-pagination { border-color: var(--admin-border); }
+.invoice-management-page .invoice-ready-list article { background: #fff; }
+.invoice-management-page .invoice-ready-action button,
+.invoice-management-page .invoice-review-list button,
+.invoice-management-page .invoice-issued-queue button,
+.invoice-management-page .invoice-view-all,
+.invoice-management-page .invoice-pagination button { border-color: var(--admin-border-strong); color: var(--admin-teal-700); }
+.invoice-management-page .invoice-process-note { background: #f8efea; color: #80585a; }
+.invoice-management-page .invoice-table-wrap th { background: #fcf6f1; color: var(--admin-muted); }
+.invoice-management-page .invoice-table-wrap th,
+.invoice-management-page .invoice-table-wrap td { border-color: var(--admin-border); }
+.invoice-management-page .branch-management-modal { color: var(--admin-text); }
+.invoice-management-page .branch-management-modal h2,
+.invoice-management-page .invoice-payments h3 { color: var(--admin-navy-900); overflow-wrap: anywhere; }
+.invoice-management-page .branch-management-modal input,
+.invoice-management-page .branch-management-modal textarea,
+.invoice-management-page .branch-management-modal select { border-color: var(--admin-border-strong); color: var(--admin-text); }
+.invoice-management-page .branch-management-modal .modal-actions button:not(.button-secondary):not(.button-danger),
+.invoice-management-page .payment-modal[aria-label="Chọn phương thức thanh toán"] > div > button:not(.button-secondary),
+.invoice-management-page .invoice-detail-modal > footer button:not(.button-secondary):not(.button-danger) { background: var(--admin-teal-700); color: #fff; }
+.invoice-management-page .branch-management-modal .button-secondary,
+.invoice-management-page .invoice-detail-modal > footer .button-secondary { border-color: var(--admin-border-strong); color: var(--admin-teal-700); background: #fff; }
+.invoice-management-page .invoice-line-list,
+.invoice-management-page .invoice-totals > div:last-child { border-color: var(--admin-border); }
+.invoice-management-page .invoice-totals > div:last-child { color: var(--admin-teal-700); }
+.invoice-management-page .invoice-payments > p { background: #fcf6f1; color: var(--admin-muted); }
+.invoice-management-page .invoice-close { background: var(--admin-teal-700); color: #fff; }
+.invoice-management-page .payment-modal a { color: var(--admin-teal-700); }
+.invoice-management-page button:focus-visible,
+.invoice-management-page input:focus-visible,
+.invoice-management-page select:focus-visible,
+.invoice-management-page textarea:focus-visible,
+.invoice-management-page a:focus-visible { outline: 3px solid #d99197; outline-offset: 2px; }

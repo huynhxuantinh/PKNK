@@ -114,3 +114,103 @@
     padding: 16px;
   }
 }
+
+/* Giao diện đặt lịch đồng bộ với các trang công khai. */
+.page {
+  --ink: #402e2d;
+  --muted: #6c5b56;
+  --line: #e7d9d0;
+  --surface: #fff;
+  --primary: #a13c47;
+  --primary-dark: #782d37;
+  --soft: #fbf1ec;
+  --aurelia-ink: #402e2d;
+  --aurelia-heading: #552a31;
+  --aurelia-body: #6c5b56;
+  --aurelia-blue: #a13c47;
+  --aurelia-blue-dark: #782d37;
+  --aurelia-line: #e7d9d0;
+  color: var(--ink);
+  background: #fdfaf6;
+}
+.page :global(.site-header) {
+  min-height: 86px;
+  padding-inline: max(24px, calc((100% - 1200px) / 2));
+  border-bottom: 1px solid #eee4dc;
+  background: #fdfaf6;
+  box-shadow: none;
+}
+.page :global(.brand) { padding: 9px 0; }
+.page :global(.brand img) {
+  width: 145px;
+  height: 39px;
+  object-fit: contain;
+  filter: brightness(0) saturate(100%) invert(19%) sepia(25%) saturate(2789%) hue-rotate(324deg) brightness(89%) contrast(92%);
+}
+.page :global(.main-nav a), .page :global(.auth-user-summary) { color: #563631; }
+.page :global(.mobile-menu-btn span) { background: #84232d; }
+.hero { border-bottom-color: #e8d9ce; background: #f4e9df; }
+.hero::after { display: none; }
+.hero h1 {
+  color: #552a31;
+  font-family: 'Times New Roman', serif;
+  font-weight: 400;
+  letter-spacing: normal;
+}
+.page :global(.booking-hero-note) { border-color: #e8d7cc; border-left: 3px solid #a13c47; border-radius: 5px; background: #fffaf6; box-shadow: none; }
+.page.page :global(.booking-layout--refined .flow-section),
+.page.page :global(.booking-layout--refined .booking-summary--refined) {
+  border-color: #e9ddd5;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: none;
+}
+.page.page :global(.booking-layout--refined .booking-panel-branch) { border-color: #d9b9af !important; }
+.page.page :global(.booking-layout--refined .booking-panel.disabled-section) { background: #fcf8f4; }
+.page.page :global(.booking-layout--refined .booking-panel.disabled-section::after) { background: #eee4dd; }
+.page.page :global(.booking-layout--refined .booking-locked-hint) { color: #846f66; }
+.page.page :global(.booking-layout--refined .choice-card),
+.page.page :global(.booking-layout--refined .service-row),
+.page.page :global(.booking-layout--refined .slot-button),
+.page.page :global(.booking-layout--refined .dentist-choice),
+.page.page :global(.booking-layout--refined .booking-patient-card) { border-color: #eadbd1; background: #fffdfa; }
+.page.page :global(.booking-layout--refined .choice-card:hover),
+.page.page :global(.booking-layout--refined .service-row:hover),
+.page.page :global(.booking-layout--refined .slot-button:hover),
+.page.page :global(.booking-layout--refined .dentist-choice:hover) { border-color: #c9a39c; }
+.page.page :global(.booking-layout--refined .choice-card.selected),
+.page.page :global(.booking-layout--refined .service-row.selected),
+.page.page :global(.booking-layout--refined .slot-button.selected),
+.page.page :global(.booking-layout--refined .dentist-choice.selected) {
+  border-color: #a13c47;
+  background: #f9eeea;
+  color: #782d37;
+  box-shadow: inset 0 0 0 1px #a13c47;
+}
+.page.page :global(.booking-layout--refined .date-field input),
+.page.page :global(.booking-layout--refined .booking-note-field textarea),
+.page.page :global(.booking-layout--refined .booking-contact-editor input),
+.page.page :global(.booking-layout--refined .search-form input) { border-color: #dfcfc5; background: #fff; }
+.page :global(.dentist-choice-avatar) { background: #f4e5df; color: #913b45; }
+.page.page :global(.booking-summary--refined dl div) { border-bottom-color: #eee4dd; }
+.page.page :global(.booking-summary--refined dt),
+.page.page :global(.booking-summary--refined .summary-subvalue),
+.page.page :global(.booking-summary--refined .policy-note) { color: #6c5b56; }
+.page.page :global(.booking-summary--refined .summary-note) { background: #f9f2ec; color: #6c5b56; }
+.page.page :global(.booking-summary--refined .summary-note.warning) { background: #fff5de; color: #825716; }
+.page.page :global(.button-primary),
+.page.page :global(.booking-summary--refined .button-primary) { background: #a13c47; color: #fff; }
+.page.page :global(.button-primary:hover),
+.page.page :global(.booking-summary--refined .button-primary:hover) { background: #782d37; }
+.page :global(.button-secondary), .page :global(.button-quiet) { border-color: #d8c6bd; color: #782d37; background: #fff; }
+.page :global(.button-secondary:hover), .page :global(.button-quiet:hover) { border-color: #c7a49e; background: #f9f2ec; }
+.page :global(:where(a, button, input, textarea):focus-visible) { outline: 3px solid #a13c47; outline-offset: 3px; }
+@media (max-width: 760px) {
+  .page :global(.site-header) { min-height: 70px; padding-inline: 16px; }
+  .page :global(.brand img) { width: 112px; height: 34px; }
+}
+@media (max-width: 400px) {
+  .page :global(.site-header) { gap: 6px; padding-inline: 12px; }
+  .page :global(.brand img) { width: 96px; }
+  .page :global(.header-actions) { gap: 5px; }
+}

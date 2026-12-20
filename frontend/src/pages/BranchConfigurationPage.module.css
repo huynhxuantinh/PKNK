@@ -132,3 +132,44 @@
     padding: 14px 16px;
   }
 }
+
+.page { background: #fcf8f4; color: var(--admin-text); }
+.page :global(.staff-schedule-back) { color: var(--admin-teal-700); }
+.page :global(.branch-config-heading) { border: 0; background: linear-gradient(115deg, #562d35, #913d49); box-shadow: none; }
+.page :global(.branch-config-heading::after) { display: none; }
+.page :global(.branch-config-heading > div > span),
+.page :global(.branch-config-heading p),
+.page :global(.branch-config-heading > strong) { color: #f5dcd7; }
+.page :global(.branch-config-section > header) { border-color: var(--admin-border); background: #fffdfa; }
+.page :global(.branch-config-section > header > div > span),
+.page :global(.branch-config-section > header small) { background: #f6e9e4; color: var(--admin-teal-700); }
+.page :global(.config-opening-row) { border-color: var(--admin-border); background: #fffdfa; }
+.page :global(.config-opening-row:focus-within) { border-color: #b8656c; box-shadow: 0 0 0 3px rgb(152 62 74 / 12%); }
+.page :global(.config-opening-row span),
+.page :global(.config-closed-toggle),
+.page :global(.config-readonly-note),
+.page :global(.config-inline-form label),
+.page :global(.config-item-list p) { color: var(--admin-muted); }
+.page :global(.config-inline-form) { border-color: var(--admin-border); background: #fcf6f1; }
+.page :global(.config-opening-row input[type="time"]),
+.page :global(.config-inline-form input),
+.page :global(.config-inline-form select),
+.page :global(.branch-management-modal input),
+.page :global(.branch-management-modal textarea) { border-color: var(--admin-border-strong); color: var(--admin-text); }
+.page :global(.config-inline-form > button:not(.button-secondary)),
+.page :global(.config-opening-hours > button),
+.page :global(.branch-management-modal .modal-actions button:not(.button-secondary)) { background: var(--admin-teal-700); color: #fff; }
+.page :global(.config-inline-form > .button-secondary),
+.page :global(.branch-management-actions button),
+.page :global(.branch-management-modal .button-secondary) { border-color: var(--admin-border-strong); color: var(--admin-teal-700); }
+.page :global(.branch-management-actions .button-quiet) { background: #f8eeea; color: var(--admin-teal-700); }
+.page :global(.staff-schedule-empty) { color: var(--admin-muted); }
+.page :global(.config-item-list article) { border-color: var(--admin-border); }
+.page :global(button:focus-visible),
+.page :global(input:focus-visible),
+.page :global(select:focus-visible),
+.page :global(a:focus-visible) { outline: 3px solid #d99197; outline-offset: 2px; }
+@media (max-width: 620px) {
+  .page :global(.config-opening-row) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .page :global(.config-opening-row input[type="time"]) { padding: 8px 6px; font-size: 12px; }
+}

@@ -62,3 +62,8 @@
   margin: 0.25rem 0 0;
   font-size: 1.05rem;
 }
+
+:global(.admin-shell--warm) .tableWrap { scrollbar-color: #c89391 #f8efea; }
+:global(.admin-shell--warm) .tableWrap:focus-visible { outline-color: #b66b72; }
+:global(.admin-shell--warm) .pending { border-color: #ead9d0; }
+:global(.admin-shell--warm) .pending h3 { color: #4f2830; }

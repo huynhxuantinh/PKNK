@@ -696,3 +696,117 @@
     justify-self: start;
   }
 }
+
+/* Màu sắc cho các trang tài khoản bệnh nhân đã được thiết kế lại. */
+.page:global(.patient-records-warm) {
+  --ink: #402e2d;
+  --ink-deep: #552a31;
+  --body: #62504b;
+  --muted: #6c5b56;
+  --line: #e7d9d0;
+  --surface: #fff;
+  --soft: #f8eee8;
+  --primary: #a13c47;
+  --primary-dark: #782d37;
+  --aurelia-ink: #402e2d;
+  --aurelia-body: #6c5b56;
+  --aurelia-blue: #a13c47;
+  --aurelia-blue-dark: #782d37;
+  background: #fdfaf6;
+  color: #402e2d;
+}
+.page:global(.patient-records-warm) :global(.site-header) {
+  min-height: 86px;
+  padding-inline: max(24px, calc((100% - 1200px) / 2));
+  border-bottom: 1px solid #eee4dc;
+  background: #fdfaf6;
+  box-shadow: none;
+}
+.page:global(.patient-records-warm) :global(.brand) { padding: 9px 0; }
+.page:global(.patient-records-warm) :global(.brand img) {
+  width: 145px;
+  height: 39px;
+  object-fit: contain;
+  filter: brightness(0) saturate(100%) invert(19%) sepia(25%) saturate(2789%) hue-rotate(324deg) brightness(89%) contrast(92%);
+}
+.page:global(.patient-records-warm) :global(.main-nav a),
+.page:global(.patient-records-warm) :global(.auth-user-summary) { color: #563631; }
+.page:global(.patient-records-warm) :global(.mobile-menu-btn span) { background: #84232d; }
+.page:global(.patient-records-warm) :global(.patient-records-heading .eyebrow) { color: #913b45; }
+.page:global(.patient-records-warm) :global(.patient-records-heading h1) {
+  margin: 8px 0 10px;
+  color: #552a31;
+  font-family: 'Times New Roman', serif;
+  font-size: clamp(38px, 4vw, 50px);
+  font-weight: 400;
+  letter-spacing: normal;
+}
+.page:global(.patient-records-warm) :global(.patient-records-heading > p:last-child) { color: #6c5b56; line-height: 1.7; }
+.page:global(.patient-records-warm) :global(.patient-account-nav) { width: 100%; border-color: #e8dad1; border-radius: 8px; background: #f8f1eb; }
+.page:global(.patient-records-warm) :global(.patient-account-nav-link) { border-radius: 5px; color: #624c47; }
+.page:global(.patient-records-warm) :global(.patient-account-nav-link:hover) { background: #f0e2da; color: #782d37; }
+.page:global(.patient-records-warm) :global(.patient-account-nav-link.active) { background: #a13c47; color: #fff; box-shadow: none; }
+.page:global(.patient-records-warm) :global(.patient-record-card),
+.page:global(.patient-records-warm) :global(.patient-record-state) { border-color: #e9ddd5; border-radius: 10px; box-shadow: none; }
+.page:global(.patient-records-warm) :global(.patient-record-tabs) { border-bottom-color: #e7d9d0; }
+.page:global(.patient-records-warm) :global(.patient-record-tabs button.is-active) { border-bottom-color: #a13c47; color: #913b45; }
+.page:global(.patient-records-warm) :global(.record-status.status-pending),
+.page:global(.patient-records-warm) :global(.record-status.status-in_progress),
+.page:global(.patient-records-warm) :global(.record-status.status-checked_in) { background: #f8ebe5; color: #913b45; }
+.page:global(.patient-records-warm) :global(.appointment-record-actions button + button),
+.page:global(.patient-records-warm) :global(.reschedule-close),
+.page:global(.patient-records-warm) :global(.reschedule-slots button) { border-color: #d8c6bd; color: #782d37; }
+.page:global(.patient-records-warm) :global(.reschedule-panel) { border-color: #e9ddd5; border-radius: 10px; background: #fff; box-shadow: none; }
+.page:global(.patient-records-warm) :global(.reschedule-controls) { border-color: #e9ddd5; background: #f9f2ec; }
+.page:global(.patient-records-warm) :global(.reschedule-controls input),
+.page:global(.patient-records-warm) :global(.reschedule-controls select),
+.page:global(.patient-records-warm) :global(.appointment-modal textarea) { border-color: #dfcfc5; background: #fff; color: #402e2d; }
+.page:global(.patient-records-warm) :global(.reschedule-controls > button),
+.page:global(.patient-records-warm) :global(.button-primary) { border-color: #a13c47; border-radius: 5px; background: #a13c47; color: #fff; }
+.page:global(.patient-records-warm) :global(.reschedule-controls > button:hover:not(:disabled)),
+.page:global(.patient-records-warm) :global(.button-primary:hover) { background: #782d37; }
+.page:global(.patient-records-warm) :global(.appointment-modal-backdrop) { background: rgb(52 29 30 / 0.48); }
+.page:global(.patient-records-warm) :global(.appointment-modal) { border-color: #e9ddd5; border-radius: 10px; }
+.page:global(.patient-records-warm) :global(.appointment-modal h2) { color: #552a31; }
+.page:global(.patient-records-warm) :global(.history-details) { border-top-color: #eee4dd; }
+.page:global(.patient-records-warm) :global(.history-meta),
+.page:global(.patient-records-warm) :global(.record-attachments) { border-top-color: #eee4dd; }
+.page:global(.patient-records-warm) :global(.patient-treatment-plans),
+.page:global(.patient-records-warm) :global(.patient-clinical-amendments),
+.page:global(.patient-records-warm) :global(.record-thumbnail-grid article) { border-color: #eadbd1; background: #fffdfa; }
+.page:global(.patient-records-warm) :global(.record-attachments .record-thumbnail) { background: #f8f1eb; }
+.page:global(.patient-records-warm) :global(.record-thumbnail img) { object-fit: contain; }
+.page:global(.patient-records-warm) :global(.record-thumbnail-grid span) { color: #913b45; }
+.page:global(.patient-records-warm) :global(.invoice-record h2) { color: #552a31; overflow-wrap: anywhere; }
+.page:global(.patient-records-warm) :global(.invoice-record > strong) { color: #782d37; }
+.page:global(.patient-records-warm) :global(.record-status.status-issued) { background: #f8ebe5; color: #913b45; }
+.page:global(.patient-records-warm) :global(.record-status.status-paid) { background: #e7f7f1; color: #08745c; }
+.page:global(.patient-records-warm) :global(.invoice-detail-button) { grid-column: 1 / 3; grid-row: 2; border-color: #d8c6bd; border-radius: 5px; color: #782d37; }
+.page:global(.patient-records-warm) :global(.invoice-detail-button:hover) { background: #f9f2ec; }
+.page:global(.patient-records-warm) :global(.invoice-payos-button) { grid-column: 3; grid-row: 2; }
+.page:global(.patient-records-warm) :global(.invoice-detail-modal h3) { color: #552a31; }
+.page:global(.patient-records-warm) :global(.invoice-detail-totals) { border-color: #eee4dd; }
+.page:global(.patient-records-warm) :global(.patient-record-pagination button) { border-color: #dfcfc5; border-radius: 5px; color: #782d37; }
+.page:global(.patient-records-warm) :global(.notification-record) { border-color: #e9ddd5; border-radius: 10px; }
+.page:global(.patient-records-warm) :global(.notification-record.is-unread) { border-color: #d7aba6; background: #fcf2ee; }
+.page:global(.patient-records-warm) :global(.notification-record > strong) { color: #552a31; }
+.page:global(.patient-records-warm) :global(.notification-toolbar button),
+.page:global(.patient-records-warm) :global(.notification-record-actions a),
+.page:global(.patient-records-warm) :global(.notification-record-actions button) { border-color: #dfcfc5; border-radius: 5px; color: #782d37; }
+.page:global(.patient-records-warm) :global(.notification-toolbar button:hover:not(:disabled)),
+.page:global(.patient-records-warm) :global(.notification-record-actions a:hover),
+.page:global(.patient-records-warm) :global(.notification-record-actions button:hover:not(:disabled)) { background: #f9f2ec; }
+.page:global(.patient-records-warm) :global(:where(a, button, input, select, textarea):focus-visible) { outline: 3px solid #a13c47; outline-offset: 3px; }
+@media (max-width: 760px) {
+  .page:global(.patient-records-warm) :global(.site-header) { min-height: 70px; padding-inline: 16px; }
+  .page:global(.patient-records-warm) :global(.brand img) { width: 112px; height: 34px; }
+}
+@media (max-width: 640px) {
+  .page:global(.patient-records-warm) :global(.invoice-detail-button),
+  .page:global(.patient-records-warm) :global(.invoice-payos-button) { grid-column: 1; grid-row: auto; justify-self: stretch; }
+}
+@media (max-width: 400px) {
+  .page:global(.patient-records-warm) :global(.site-header) { gap: 6px; padding-inline: 12px; }
+  .page:global(.patient-records-warm) :global(.brand img) { width: 96px; }
+  .page:global(.patient-records-warm) :global(.header-actions) { gap: 5px; }
+}

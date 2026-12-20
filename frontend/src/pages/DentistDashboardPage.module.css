@@ -349,3 +349,91 @@
   .page :global(.dentist-schedule-panel > header) { padding-inline: 12px; }
   .page :global(.dentist-appointment) { grid-template-columns: 62px minmax(0, 1fr); padding: 11px; }
 }
+
+/* Tông đỏ–be cho khu vực tổng quan nha sĩ. */
+.page {
+  --primary: #a13c47;
+  --primary-dark: #782d37;
+  --aurelia-blue: #a13c47;
+  --aurelia-blue-dark: #782d37;
+  --ink: #402e2d;
+  --line: #e7d9d0;
+  background: #fdfaf6;
+  color: #402e2d;
+}
+.page :global(.dentist-header) { border-color: #eee4dc; background: #fdfaf6; }
+.page :global(.dentist-header .brand img) { filter: brightness(0) saturate(100%) invert(19%) sepia(25%) saturate(2789%) hue-rotate(324deg) brightness(89%) contrast(92%); }
+.page :global(.dentist-dashboard-nav a) { color: #624c47; }
+.page :global(.dentist-dashboard-nav a:hover),
+.page :global(.dentist-dashboard-nav a.is-active) { background: #f5e5df; color: #913b45; }
+.page :global(.dentist-account-avatar),
+.page :global(.dentist-patient-initials) { background: #f4e5df; color: #913b45; }
+.page :global(.dentist-account .auth-user-summary),
+.page :global(.dentist-welcome h1),
+.page :global(.dentist-current-branch strong),
+.page :global(.dentist-stat-grid strong),
+.page :global(.dentist-priority h2),
+.page :global(.dentist-priority-card h3),
+.page :global(.dentist-schedule-panel > header h2),
+.page :global(.dentist-empty strong),
+.page :global(.dentist-appointment-title h3),
+.page :global(.dentist-appointment > time) { color: #552a31; }
+.page :global(.dentist-welcome .eyebrow),
+.page :global(.dentist-current-branch a),
+.page :global(.dentist-focus-count strong),
+.page :global(.dentist-focus-count a),
+.page :global(.dentist-priority > header > span) { color: #913b45; }
+.page :global(.dentist-welcome > div > p:last-child),
+.page :global(.dentist-account > small),
+.page :global(.dentist-current-branch > span),
+.page :global(.dentist-stat-grid span),
+.page :global(.dentist-stat-grid small),
+.page :global(.dentist-priority > header p),
+.page :global(.dentist-priority-time),
+.page :global(.dentist-priority-branch),
+.page :global(.dentist-priority-note),
+.page :global(.dentist-schedule-panel > header p),
+.page :global(.dentist-schedule-panel > header > span),
+.page :global(.dentist-schedule-filters label),
+.page :global(.dentist-result-count),
+.page :global(.dentist-empty),
+.page :global(.dentist-priority-empty),
+.page :global(.dentist-appointment-main > p),
+.page :global(.dentist-appointment-main > small),
+.page :global(.dentist-appointment > time span),
+.page :global(.dentist-dashboard-footer) { color: #75625b; }
+.page :global(.dentist-current-branch),
+.page :global(.dentist-stat-grid article),
+.page :global(.dentist-priority-list),
+.page :global(.dentist-priority-empty),
+.page :global(.dentist-schedule-panel),
+.page :global(.dentist-appointment) { border-color: #e9ddd5; }
+.page :global(.dentist-focus-banner) { background: linear-gradient(112deg, #522d33, #913b45); border-radius: 10px; }
+.page :global(.dentist-focus-banner .eyebrow) { color: #efc9c1; }
+.page :global(.dentist-focus-banner > div:first-child > p:last-child) { color: #f5e6df; }
+.page :global(.dentist-focus-count) { border-radius: 8px; color: #552a31; }
+.page :global(.dentist-focus-count > span),
+.page :global(.dentist-focus-count small) { color: #806a62; }
+.page :global(.dentist-stat-grid article) { border-radius: 10px; }
+.page :global(.dentist-stat-grid article::before),
+.page :global(.dentist-stat-grid article:nth-child(3)::before) { background: #a13c47; }
+.page :global(.dentist-priority-card) { border-left-color: #a13c47; }
+.page :global(.dentist-priority-action),
+.page :global(.dentist-start-button),
+.page :global(.dentist-appointment-action a[href*="/bac-si/kham/"]) { background: #a13c47; color: #fff; }
+.page :global(.dentist-priority-action.is-secondary),
+.page :global(.dentist-load-error button) { border-color: #d8c6bd; background: #fff; color: #782d37; }
+.page :global(.dentist-priority-action.is-secondary:hover) { background: #f9f2ec; }
+.page :global(.dentist-schedule-tabs) { border-color: #eee4dd; }
+.page :global(.dentist-schedule-tabs button) { background: #f7f0eb; color: #705b55; }
+.page :global(.dentist-schedule-tabs button:hover),
+.page :global(.dentist-schedule-tabs button.is-active) { background: #f2e1dc; color: #913b45; }
+.page :global(.dentist-schedule-filters input),
+.page :global(.dentist-schedule-filters select) { border-color: #e2d2c9; background: #fffdfa; color: #402e2d; }
+.page :global(.dentist-status.is-in_progress) { background: #f8ebe5; color: #913b45; }
+.page :global(.dentist-appointment-action a[href*="/bac-si/kham/"]:hover) { background: #782d37; }
+.page :global(:where(a, button, input, select):focus-visible) { outline: 3px solid #a13c47; outline-offset: 3px; }
+@media (max-width: 760px) {
+  .page :global(.dentist-dashboard-nav) { border-color: #e9ddd5; background: #f8f1eb; }
+  .page :global(.dentist-appointment > time) { background: #f8eee8; }
+}

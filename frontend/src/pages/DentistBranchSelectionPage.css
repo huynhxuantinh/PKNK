@@ -1,0 +1,62 @@
+.dentist-branch-selection-page {
+  --branch-ink: #4f2830;
+  --branch-red: #983e4a;
+  --branch-muted: #806967;
+  --branch-line: #ead9d0;
+  min-height: 100vh;
+  background: #fcf8f4;
+  color: var(--branch-ink);
+}
+
+.dentist-branch-selection-page .dentist-header {
+  border-color: var(--branch-line);
+  background: #fcf8f4;
+}
+
+.dentist-branch-selection-page .dentist-header .brand img {
+  filter: brightness(0) saturate(100%) invert(26%) sepia(28%) saturate(1332%) hue-rotate(306deg) brightness(91%);
+  object-fit: contain;
+}
+
+.dentist-branch-selection-page .dentist-header-context { border-color: var(--branch-line); }
+.dentist-branch-selection-page .dentist-header-context span { color: var(--branch-muted); }
+.dentist-branch-selection-page .dentist-header-context strong,
+.dentist-branch-selection-page .auth-user-summary { color: var(--branch-ink); }
+
+.dentist-branch-selection-page .dentist-branch-selection-main {
+  width: min(1080px, calc(100% - 48px));
+  padding: 72px 0 88px;
+}
+
+.dentist-branch-selection-page .eyebrow { color: var(--branch-red); }
+.dentist-branch-selection-page .dentist-branch-selection-main > h1 { color: var(--branch-ink); }
+.dentist-branch-selection-page .dentist-branch-selection-copy { color: var(--branch-muted); }
+.dentist-branch-selection-page .dentist-branch-select-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
+
+.dentist-branch-selection-page .dentist-branch-select-card {
+  min-width: 0;
+  max-width: 520px;
+  min-height: 320px;
+  border-color: var(--branch-line);
+  box-shadow: 0 12px 30px rgba(92, 44, 48, .04);
+}
+
+.dentist-branch-selection-page .dentist-branch-select-card > span { background: #f6e9e4; color: var(--branch-red); }
+.dentist-branch-selection-page .dentist-branch-select-card h2 { color: var(--branch-ink); }
+.dentist-branch-selection-page .dentist-branch-select-card > p { color: var(--branch-muted); }
+.dentist-branch-selection-page .dentist-branch-select-card dl { padding: 16px 0 22px; border-top: 1px solid #f0e4dd; }
+.dentist-branch-selection-page .dentist-branch-select-card dl div { grid-template-columns: 112px minmax(0, 1fr); }
+.dentist-branch-selection-page .dentist-branch-select-card dt { color: var(--branch-muted); letter-spacing: 0; text-transform: none; }
+.dentist-branch-selection-page .dentist-branch-select-card dd { color: var(--branch-ink); }
+.dentist-branch-selection-page .dentist-branch-select-card .button { background: var(--branch-red); color: #fff; }
+.dentist-branch-selection-page .dentist-branch-select-card .button:hover { background: #77303b; }
+.dentist-branch-selection-page .dentist-branch-select-card .button:focus-visible { outline: 3px solid #d99197; outline-offset: 3px; }
+.dentist-branch-selection-page .dentist-branch-select-loading { border-color: var(--branch-line); color: var(--branch-muted); }
+
+@media (max-width: 760px) {
+  .dentist-branch-selection-page .dentist-branch-selection-main { width: calc(100% - 32px); padding: 42px 0 60px; }
+  .dentist-branch-selection-page .dentist-branch-select-card { max-width: none; padding: 22px; }
+  .dentist-branch-selection-page .dentist-branch-select-card dl div { grid-template-columns: 90px minmax(0, 1fr); }
+  .dentist-branch-selection-page .dentist-header .brand img { width: 132px; }
+  .dentist-branch-selection-page .auth-user-summary strong { max-width: 130px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+}
