@@ -1,3 +1,5 @@
+import type { BranchReports } from '../features/reportExcel'
+import { ExcelButton } from '../components/ExcelButton'
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, Navigate, useSearchParams } from "react-router-dom";
 
@@ -6,7 +8,6 @@ import { useAuth } from "../auth/AuthContext";
 import { canAccessArea } from "../auth/roles";
 import { BranchReportDashboard } from "../components/branch-management/BranchReportDashboard";
 import {
-  type BranchReportData,
   validateReportDateRange,
 } from "../components/branch-management/branchReportPresentation";
 import { ManagedBranchSelector } from "../components/branch-management/ManagedBranchSelector";
@@ -41,7 +42,7 @@ export function BranchReportsPage() {
     iso(new Date(Date.now() - 29 * 86400000)),
   );
   const [to, setTo] = useState(() => iso(new Date()));
-  const [data, setData] = useState<BranchReportData | null>(null);
+  const [data, setData] = useState<BranchReports | null>(null);
   const [loadedRange, setLoadedRange] = useState<{
     branchId: number;
     from: string;
@@ -97,10 +98,9 @@ export function BranchReportsPage() {
         return;
 
       setData({
-        revenue: revenue.data as unknown as BranchReportData["revenue"],
-        appointments:
-          appointments.data as unknown as BranchReportData["appointments"],
-        chairs: chairs.data as unknown as BranchReportData["chairs"],
+        revenue: revenue.data,
+        appointments: appointments.data,
+        chairs: chairs.data,
       });
       setLoadedRange({ branchId, from, to });
     } catch (caught) {
@@ -163,6 +163,10 @@ export function BranchReportsPage() {
         </Link>
         <h1>Báo cáo chi nhánh</h1>
         <div className="branch-management-filters">
+          <ExcelButton className="branch-report-print-button" input={
+            data && loadedRange && !loading && !hasUnappliedDateRange
+              ? { name: branchName, ...loadedRange, ...data } : null
+          } />
           <button
             className="branch-report-print-button"
             type="button"

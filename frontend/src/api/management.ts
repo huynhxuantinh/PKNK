@@ -219,13 +219,19 @@ export const listManagedTimeOffs = (branchId: number, signal?: AbortSignal) => a
 export const createManagedTimeOff = (branchId: number, data: Omit<ManagedTimeOff, 'id_time_off' | 'branch_id'> & { applies_to_all_branches?: boolean }) => apiRequest<{ data: ManagedTimeOff }>(`/management/branches/${branchId}/time-offs/`, { method: 'POST', body: JSON.stringify(data) }, { auth: true })
 export const patchManagedTimeOff = (id: number, data: Partial<ManagedTimeOff> & { applies_to_all_branches?: boolean }) => apiRequest<{ data: ManagedTimeOff }>(`/management/time-offs/${id}/`, { method: 'PATCH', body: JSON.stringify(data) }, { auth: true })
 
-export const branchReport = (
+type BranchReportResponses = {
+  revenue: import('./organization').RevenueReport
+  appointments: import('./organization').AppointmentReport
+  'chair-utilization': import('./organization').ChairUtilizationReport
+}
+
+export const branchReport = <K extends keyof BranchReportResponses>(
   branchId: number,
-  name: 'revenue' | 'appointments' | 'chair-utilization',
+  name: K,
   dateFrom: string,
   dateTo: string,
   signal?: AbortSignal,
-) => apiRequest<{ data: Record<string, unknown> }>(
+) => apiRequest<{ data: BranchReportResponses[K] }>(
   `/management/branches/${branchId}/reports/${name}/?${new URLSearchParams({ date_from: dateFrom, date_to: dateTo, ...(name === 'revenue' ? { interval: 'DAY' } : {}) })}`,
   { signal },
   { auth: true },

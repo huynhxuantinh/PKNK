@@ -1,3 +1,4 @@
+import { ExcelButton } from '../components/ExcelButton'
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 
@@ -175,6 +176,7 @@ export function OrganizationFinancePage() {
             <h2 id="organization-finance-title">Tổng quan tài chính</h2>
           </div>
           <div className={styles.reportActions}>
+            <ExcelButton input={report && canExport ? { name: organizationName, ...appliedRange, revenue: report } : null} />
             <button type="button" disabled={!canExport} onClick={exportCsv}>
               Xuất CSV
             </button>
