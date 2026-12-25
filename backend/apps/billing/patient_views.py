@@ -36,7 +36,7 @@ class PatientInvoiceListAPIView(APIView):
         invoices = Invoice.objects.filter(
             patient_profile__user=request.user,
             status__in=[Invoice.Status.ISSUED, Invoice.Status.PAID],
-        ).select_related("appointment", "branch", "patient_profile__user").prefetch_related(
+        ).select_related("appointment", "branch", "patient_profile__user", "branch__ward", "branch__province", "appointment__dentist__user", "created_by").prefetch_related(
             "lines", "payments"
         ).order_by("-issued_at", "-id_invoice")
         total = invoices.count()
@@ -72,7 +72,7 @@ class PatientInvoiceDetailAPIView(APIView):
     def get(self, request, invoice_id):
         invoice = get_object_or_404(
             Invoice.objects.select_related(
-                "appointment", "branch__organization", "patient_profile__user"
+                "appointment", "branch__organization", "patient_profile__user", "branch__ward", "branch__province", "appointment__dentist__user", "created_by"
             ).prefetch_related("lines", "payments"),
             pk=invoice_id,
             patient_profile__user=request.user,

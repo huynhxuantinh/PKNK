@@ -150,9 +150,15 @@ class CounterBillingTests(APITestCase):
         created = self.create_invoice(self.appointment())
         invoice_id = created.data["data"]["id_invoice"]
         issued = self.client.post(reverse("management:invoice-issue", kwargs={"invoice_id": invoice_id}))
+        self.assertTrue(issued.data["data"]["receipt"]["branch_name"])
+        url = reverse("management:invoice-payments", kwargs={"invoice_id": invoice_id})
+        for value in ("499999", "500000.50"):
+            invalid = self.client.post(url, {"method": "CASH", "amount": "500000", "cash_received": value,
+                                             "idempotency_key": "billing-payment-001"}, format="json")
+            self.assertEqual(invalid.status_code, 400)
         paid = self.client.post(
-            reverse("management:invoice-payments", kwargs={"invoice_id": invoice_id}),
-            {"method": "CASH", "amount": "500000", "idempotency_key": "billing-payment-001"},
+            url,
+            {"method": "CASH", "amount": "500000", "cash_received": "600000", "idempotency_key": "billing-payment-001"},
             format="json",
         )
         repeated = self.client.post(
@@ -160,6 +166,7 @@ class CounterBillingTests(APITestCase):
             {"method": "CASH", "amount": "500000", "idempotency_key": "billing-payment-001"},
             format="json",
         )
+        self.assertEqual(paid.data["data"]["cash_received"], "600000.00")
         payment_id = paid.data["data"]["id_payment"]
         unacknowledged_void = self.client.post(
             reverse("management:payment-void", kwargs={"payment_id": payment_id}),

@@ -305,7 +305,19 @@ export interface ClinicalAttachment {
   download_url: string
 }
 
+export interface InvoiceReceiptInfo {
+  branch_name: string
+  branch_address: string
+  branch_phone: string | null
+  patient_name: string
+  patient_phone: string | null
+  dentist_name: string
+  created_by_name: string
+  exam_at: string | null
+}
+
 export interface PatientInvoice {
+  receipt?: InvoiceReceiptInfo
   id_invoice: number
   invoice_number: string
   appointment_code: string
@@ -324,6 +336,8 @@ export interface PatientInvoice {
     line_total: string
   }>
   payments: Array<{
+    cash_received?: string | null
+    source?: 'PAYOS' | 'MANUAL'
     method: 'CASH' | 'BANK_TRANSFER' | 'CARD'
     amount: string
     status: 'POSTED' | 'VOID'

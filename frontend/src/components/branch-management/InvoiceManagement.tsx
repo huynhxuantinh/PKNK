@@ -1,4 +1,5 @@
 import { useEffect, useState, type FormEvent } from "react";
+import { InvoiceReceipt } from "../InvoiceReceipt";
 import { toDataURL } from "qrcode";
 
 import type {
@@ -446,17 +447,7 @@ export function InvoiceDetailPanel({
         aria-labelledby="invoice-detail-title"
       >
         <header>
-          <div>
-            <span
-              className={`invoice-status is-${invoice.status.toLowerCase()}`}
-            >
-              {invoiceStatusLabels[invoice.status]}
-            </span>
-            <h2 id="invoice-detail-title">{invoice.invoice_number}</h2>
-            <p>
-              {invoice.patient_name} · Lịch {invoice.appointment_code}
-            </p>
-          </div>
+          <h2 id="invoice-detail-title">Chi tiết hóa đơn</h2>
           <button
             type="button"
             className="invoice-close"
@@ -466,38 +457,12 @@ export function InvoiceDetailPanel({
             ×
           </button>
         </header>
-        <div className="invoice-line-list">
-          {invoice.lines.map((line) => (
-            <div key={line.id_invoice_line}>
-              <span>
-                <strong>{line.description}</strong>
-                <small>
-                  {line.quantity} × {money(line.unit_price)}
-                </small>
-              </span>
-              <b>{money(line.line_total)}</b>
-            </div>
-          ))}
-        </div>
-        <dl className="invoice-totals">
-          <div>
-            <dt>Tạm tính</dt>
-            <dd>{money(invoice.subtotal)}</dd>
-          </div>
-          <div>
-            <dt>Giảm giá</dt>
-            <dd>- {money(invoice.discount)}</dd>
-          </div>
-          <div>
-            <dt>Tổng cộng</dt>
-            <dd>{money(invoice.total)}</dd>
-          </div>
-        </dl>
+        <InvoiceReceipt invoice={invoice} />
         <section
           className="invoice-payments"
           aria-labelledby="invoice-payments-title"
         >
-          <h3 id="invoice-payments-title">Thanh toán</h3>
+          <h3 id="invoice-payments-title">Lịch sử thanh toán</h3>
           {invoice.payments.length === 0 ? (
             <p>Chưa ghi nhận thanh toán.</p>
           ) : (
@@ -1078,14 +1043,15 @@ export function PaymentModal({
 
   function submit(event: FormEvent) {
     event.preventDefault();
-    if (!Number.isFinite(received) || received < invoiceTotal) {
-      setValidationError("Số tiền khách đưa phải đủ tổng hóa đơn.");
+    if (!Number.isSafeInteger(received) || received > 999999999999 || received < invoiceTotal) {
+      setValidationError("Số tiền khách đưa phải đủ tổng hóa đơn. Nhập số đồng nguyên, tối đa 12 chữ số.");
       return;
     }
     setValidationError("");
     onSubmit({
       method: "CASH",
       amount: invoice.total,
+      cash_received: cashReceived,
       external_reference: "",
       idempotency_key: idempotencyKey,
     });

@@ -126,7 +126,7 @@ describe('invoice management UI', () => {
     act(() => { form.props.onSubmit({ preventDefault() {} }) })
 
     expect(onSubmit).toHaveBeenCalledTimes(2)
-    expect(onSubmit.mock.calls[0][0]).toEqual({ method: 'CASH', amount: '500000.00', external_reference: '', idempotency_key: 'payment-attempt-001' })
+    expect(onSubmit.mock.calls[0][0]).toEqual({ method: 'CASH', cash_received: '500000.00', amount: '500000.00', external_reference: '', idempotency_key: 'payment-attempt-001' })
     expect(onSubmit.mock.calls[1][0].idempotency_key).toBe('payment-attempt-001')
   })
 

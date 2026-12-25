@@ -48,7 +48,7 @@ def billing_conflict(error):
 def scoped_invoice(user, invoice_id):
     return get_object_or_404(
         Invoice.objects.select_related(
-            "appointment", "branch__organization", "patient_profile__user"
+            "appointment", "branch__organization", "patient_profile__user", "branch__ward", "branch__province", "appointment__dentist__user", "created_by"
         ).prefetch_related("lines", "payments").filter(
             branch_id__in=branch_ids_for(user, BRANCH_MANAGERS)
         ),
@@ -66,7 +66,7 @@ class BranchInvoiceListCreateAPIView(ManagementAPIView):
         query.is_valid(raise_exception=True)
         filters = query.validated_data
         invoices = Invoice.objects.filter(branch=branch).select_related(
-            "appointment", "patient_profile__user"
+            "appointment", "patient_profile__user", "branch__ward", "branch__province", "appointment__dentist__user", "created_by"
         ).prefetch_related("lines", "payments")
         if filters.get("status"):
             invoices = invoices.filter(status=filters["status"])

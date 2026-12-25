@@ -69,8 +69,8 @@ export interface ManagedInvoiceLine { id_invoice_line: number; service_id: numbe
 export interface ManagedInvoiceDraftLineInput { service?: number | null; description: string; quantity: number; unit_price: string }
 export interface ManagedInvoiceDraftInput { discount: string; lines: ManagedInvoiceDraftLineInput[]; adjustment_reason: string }
 export type ManagedPaymentMethod = 'CASH' | 'BANK_TRANSFER' | 'CARD'
-export interface ManagedInvoicePayment { id_payment: number; payment_number: string; method: ManagedPaymentMethod; amount: string; status: 'POSTED' | 'VOID'; external_reference: string; source: 'MANUAL' | 'PAYOS'; posted_at: string; voided_at: string | null; void_reason: string }
-export interface ManagedPaymentInput { method: ManagedPaymentMethod; amount: string; external_reference: string; idempotency_key: string }
+export interface ManagedInvoicePayment { cash_received?: string | null; id_payment: number; payment_number: string; method: ManagedPaymentMethod; amount: string; status: 'POSTED' | 'VOID'; external_reference: string; source: 'MANUAL' | 'PAYOS'; posted_at: string; voided_at: string | null; void_reason: string }
+export interface ManagedPaymentInput { cash_received?: string; method: ManagedPaymentMethod; amount: string; external_reference: string; idempotency_key: string }
 export interface ManagedPayosCheckout {
   order_code: number
   checkout_url: string
@@ -90,6 +90,7 @@ export interface ManagedPayosReviewTransaction {
   updated_at: string
 }
 export interface ManagedInvoice {
+  receipt?: import('../types/api').InvoiceReceiptInfo
   id_invoice: number; invoice_number: string; appointment_code: string; branch_id: number
   patient_profile_id: number; patient_name: string; replacement_for_id: number | null
   status: ManagedInvoiceStatus; currency: 'VND'; subtotal: string; discount: string; total: string

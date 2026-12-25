@@ -240,7 +240,7 @@ class BillingService:
 
     @classmethod
     @transaction.atomic
-    def post_payment(cls, *, invoice_id, method, amount, idempotency_key, actor_user, external_reference="", request=None):
+    def post_payment(cls, *, invoice_id, method, amount, idempotency_key, actor_user, external_reference="", cash_received=None, request=None):
         existing = Payment.objects.select_related("invoice").filter(idempotency_key=idempotency_key).first()
         if existing:
             if existing.invoice_id != invoice_id:
@@ -250,6 +250,8 @@ class BillingService:
         if invoice.status != Invoice.Status.ISSUED:
             raise ValidationError("Chỉ hóa đơn ISSUED mới được thanh toán.")
         if method == Payment.Method.CASH:
+            if cash_received is not None and (cash_received < amount or not _is_whole_vnd(cash_received)):
+                raise ValidationError("Tiền khách đưa phải đủ và là số đồng nguyên.")
             resolve_pending_checkouts_for_cash(invoice)
             invoice.refresh_from_db(fields=["status", "paid_at", "total"])
             if invoice.status != Invoice.Status.ISSUED:
@@ -259,6 +261,7 @@ class BillingService:
         now = timezone.now()
         payment = Payment.objects.create(
             invoice=invoice,
+            cash_received=cash_received,
             payment_number=f"PAY-{uuid.uuid4().hex[:24].upper()}",
             method=method,
             amount=amount,

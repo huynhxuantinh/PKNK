@@ -1,0 +1,48 @@
+.invoice-detail-modal:has(.dv-invoice) {
+  display:block;
+  width:min(760px,100%);
+  max-width:100%;
+  overflow-y:auto;
+}
+.appointment-modal.invoice-detail-modal:has(.dv-invoice) { padding-top:54px; max-height:92dvh }
+.invoice-detail-modal:has(.dv-invoice)>footer { flex-wrap:wrap }
+.dv-invoice { min-width:0; margin-bottom:20px }
+.dv-receipt {
+  color:#082e4b; font:14px/1.5 Arial,sans-serif; background:white;
+  overflow-wrap:anywhere; text-align:left; font-variant-numeric:tabular-nums;
+}
+.dv-brand,.dv-heading,.dv-sums>div { display:flex; align-items:center; justify-content:space-between; gap:12px }
+.dv-brand { border-bottom:2px solid #008eac; padding-bottom:16px; color:#446378; font-size:13px; text-align:right }
+.dv-brand strong { font-size:16px; color:#082e4b }
+.dv-brand img { width:28%; max-width:145px; height:auto }
+.dv-heading { margin-top:18px; flex-wrap:wrap; font-size:23px }
+.dv-heading b { font-size:13px; border-radius:20px; padding:5px 12px; color:#805008; background:#fff5dc }
+.dv-heading b[data-state=PAID] { color:#006450; background:#e2f8f2 }
+.dv-heading b[data-state=VOID] { color:#912731; background:#ffefef }
+.dv-number,.dv-fields span { color:#526b80; font-size:13px; display:block }
+.dv-fields { display:grid; grid-template-columns:1fr 1fr; gap:12px 20px; margin:20px 0 }
+.dv-lines { overflow:auto }
+.dv-lines table { border-collapse:collapse; width:100%; min-width:420px; font:inherit; color:inherit }
+.dv-lines :is(th,td) { padding:10px 6px; text-align:right; border-bottom:1px solid #d9e6ed; white-space:nowrap }
+.dv-lines th { background:#eaf7fb; color:#075978 }
+.dv-lines :is(th,td):nth-child(2) { text-align:left; white-space:normal; min-width:85px }
+.dv-sums { padding:12px 0; border-bottom:1px solid #d9e6ed }
+.dv-sums>div { padding:4px 0 }
+.dv-total { font-weight:700; color:#006d88; font-size:19px }
+.dv-sums em { display:block; text-align:right; color:#446378 }
+.dv-invoice .dv-print-button { display:block; margin:16px 0 0 auto; border:1px solid #008eac; background:white; color:#006d88; padding:10px 16px; border-radius:8px; cursor:pointer; font-weight:700 }
+.dv-invoice .dv-print-button:hover { background:#eaf7fb }
+body>.dv-print { display:none }
+@media screen and (max-width:540px) {
+  .dv-fields { grid-template-columns:1fr }
+  .dv-brand { flex-direction:column; text-align:center }
+  .dv-brand img { width:125px }
+  .dv-heading { font-size:19px }
+}
+@media print {
+  body:has(>.dv-print)>:not(.dv-print) { display:none!important }
+  body:has(>.dv-print),html:has(.dv-print) { overflow:visible!important; height:auto!important; background:white!important; margin:0!important; padding:0!important; display:block!important }
+  body>.dv-print { display:block!important; width:100%; print-color-adjust:exact }
+  .dv-print .dv-lines { overflow:visible }
+  .dv-print tr,.dv-print .dv-sums,.dv-print .dv-fields { break-inside:avoid }
+}

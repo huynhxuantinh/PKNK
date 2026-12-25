@@ -1,5 +1,7 @@
 from rest_framework import serializers
 
+from .receipt import ReceiptSerializer
+
 from apps.catalog.models import Service
 
 from .models import Invoice, InvoiceLine, Payment, PayosTransaction
@@ -22,12 +24,13 @@ class PaymentSerializer(serializers.ModelSerializer):
     class Meta:
         model = Payment
         fields = (
-            "id_payment", "payment_number", "method", "amount", "status",
+            "id_payment", "payment_number", "method", "amount", "cash_received", "status",
             "external_reference", "source", "posted_at", "voided_at", "void_reason",
         )
 
 
 class InvoiceSerializer(serializers.ModelSerializer):
+    receipt = ReceiptSerializer(source="*", read_only=True)
     appointment_code = serializers.CharField(source="appointment.public_code", read_only=True)
     patient_name = serializers.CharField(source="patient_profile.user.full_name", read_only=True)
     lines = InvoiceLineSerializer(many=True, read_only=True)
@@ -36,7 +39,7 @@ class InvoiceSerializer(serializers.ModelSerializer):
     class Meta:
         model = Invoice
         fields = (
-            "id_invoice", "invoice_number", "appointment_code", "branch_id",
+            "id_invoice", "receipt", "invoice_number", "appointment_code", "branch_id",
             "patient_profile_id", "patient_name", "replacement_for_id", "status",
             "currency", "subtotal", "discount", "total", "lines", "payments",
             "issued_at", "paid_at", "voided_at", "void_reason", "created_at",
@@ -133,6 +136,13 @@ class PaymentVoidSerializer(ReasonSerializer):
 
 
 class PaymentCreateSerializer(serializers.Serializer):
+    cash_received = serializers.DecimalField(max_digits=14, decimal_places=2, min_value=1, required=False)
+    def validate(self, attrs):
+        received = attrs.get("cash_received")
+        if received is not None and (received < attrs["amount"] or received % 1):
+            raise serializers.ValidationError({"cash_received": "Tiền khách đưa phải đủ và là số đồng nguyên."})
+        return attrs
+
     # The counter confirms cash only. BANK_TRANSFER is reserved for the
     # verified payOS service path and is never a manually posted payment.
     method = serializers.ChoiceField(choices=[Payment.Method.CASH])

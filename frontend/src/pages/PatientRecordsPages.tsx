@@ -1,3 +1,4 @@
+import { InvoiceReceipt } from "../components/InvoiceReceipt";
 import {
   useCallback,
   useEffect,
@@ -1142,25 +1143,7 @@ export function PatientInvoicesPage() {
             {invoiceDetailLoading ? (
               <RecordState>Đang tải chi tiết hóa đơn...</RecordState>
             ) : invoiceDetail && (
-              <>
-                <h2>{invoiceDetail.invoice_number}</h2>
-                <p>{invoiceDetail.branch_name} · {formatDateTime(invoiceDetail.issued_at)}</p>
-                <h3>Dịch vụ thanh toán</h3>
-                <div className="invoice-detail-lines">
-                  {invoiceDetail.lines.map((line) => (
-                    <div key={`${line.description}-${line.unit_price}`}>
-                      <span>{line.description} × {line.quantity}</span>
-                      <strong>{new Intl.NumberFormat("vi-VN").format(Number(line.line_total))} {invoiceDetail.currency}</strong>
-                    </div>
-                  ))}
-                </div>
-                <dl className="invoice-detail-totals">
-                  <div><dt>Tạm tính</dt><dd>{new Intl.NumberFormat("vi-VN").format(Number(invoiceDetail.subtotal))} {invoiceDetail.currency}</dd></div>
-                  <div><dt>Giảm giá</dt><dd>{new Intl.NumberFormat("vi-VN").format(Number(invoiceDetail.discount))} {invoiceDetail.currency}</dd></div>
-                  <div><dt>Tổng thanh toán</dt><dd>{new Intl.NumberFormat("vi-VN").format(Number(invoiceDetail.total))} {invoiceDetail.currency}</dd></div>
-                </dl>
-                {invoiceDetail.payments.length > 0 && <><h3>Thanh toán</h3><div className="invoice-detail-lines">{invoiceDetail.payments.filter((payment) => payment.status === "POSTED").map((payment) => <div key={`${payment.method}-${payment.posted_at}`}><span>{payment.method === "CASH" ? "Tiền mặt" : payment.method === "CARD" ? "Thẻ" : "Chuyển khoản"} · {formatDateTime(payment.posted_at)}</span><strong>{new Intl.NumberFormat("vi-VN").format(Number(payment.amount))} {invoiceDetail.currency}</strong></div>)}</div></>}
-              </>
+              <InvoiceReceipt invoice={invoiceDetail} />
             )}
           </section>
         </div>

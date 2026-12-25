@@ -92,6 +92,7 @@ class Payment(models.Model):
 
     id_payment = models.BigAutoField(primary_key=True)
     invoice = models.ForeignKey(Invoice, db_column="id_invoice", on_delete=models.PROTECT, related_name="payments")
+    cash_received = models.DecimalField(max_digits=14, decimal_places=2, null=True, blank=True)
     payment_number = models.CharField(max_length=40, unique=True)
     method = models.CharField(max_length=20, choices=Method.choices)
     amount = models.DecimalField(max_digits=14, decimal_places=2)
