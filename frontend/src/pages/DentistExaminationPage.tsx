@@ -458,7 +458,7 @@ export function DentistExaminationPage() {
       <header className="dentist-header">
         <Link className="brand" to="/" aria-label="DentaVie">
           <img
-            src="/branding/dentavie-logo-horizontal-white.png"
+            src="/branding/dentavie-logo-horizontal-color.png"
             alt="DentaVie"
           />
         </Link>
@@ -720,7 +720,7 @@ export function DentistExaminationPage() {
                         />
                       </label>
                       <label>
-                        <span>Chẩn đoán <b>*</b></span>
+                        Chẩn đoán <b>*</b>
                         <textarea
                           value={form.diagnosis_summary}
                           disabled={isFormLocked}

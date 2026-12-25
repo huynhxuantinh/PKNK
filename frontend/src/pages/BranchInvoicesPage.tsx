@@ -25,7 +25,6 @@ import {
 } from '../components/branch-management/invoicePresentation'
 import { useManagedBranches } from '../components/branch-management/useManagedBranches'
 import './BranchInvoicesPage.legacy.css'
-import './BranchInvoicesPage.css'
 
 const INVOICE_PAGE_SIZE = 20
 const INVOICE_READY_PAGE_SIZE = 10

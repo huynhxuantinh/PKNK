@@ -229,16 +229,3 @@
     flex: 1;
   }
 }
-
-.page :global(.branch-staff-page__heading) { background: linear-gradient(115deg, #562d35, #913d49); }
-.page :global(.branch-staff-page__heading .eyebrow),
-.page :global(.branch-staff-page__heading p:not(.eyebrow)) { color: #f5dcd7; }
-.page :global(.branch-staff-page__section .eyebrow) { color: var(--admin-teal-700); }
-.page :global(.branch-staff-page__actions button),
-.page :global(.branch-staff-page__filters button) { border-color: var(--admin-border-strong); }
-.page :global(.branch-staff-page__actions button + button) { border-color: var(--admin-border); color: var(--admin-muted); }
-.page :global(.branch-staff-page__filters select:focus-visible),
-.page :global(.branch-staff-page__filters button:focus-visible),
-.page :global(.branch-staff-page__section button:focus-visible) { outline: 3px solid #d99197; outline-offset: 2px; }
-.page :global(.branch-staff-page__scroll-hint) { display: none; margin: 0; color: var(--admin-muted); font-size: 11px; line-height: 1.5; }
-@media (max-width: 760px) { .page :global(.branch-staff-page__scroll-hint) { display: block; } }

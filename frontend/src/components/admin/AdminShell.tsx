@@ -74,7 +74,6 @@ export function AdminShell() {
   const menuToggleRef = useRef<HTMLButtonElement>(null)
   const restoreFocusOnClose = useRef(false)
   const organizationArea = location.pathname.startsWith('/quan-ly-to-chuc')
-  const warmAdminArea = ['/quan-ly-chi-nhanh', '/quan-ly-chi-nhanh/lich-hen', '/quan-ly-chi-nhanh/ca-lam', '/quan-ly-chi-nhanh/bao-cao', '/quan-ly-chi-nhanh/hoa-don', '/quan-ly-chi-nhanh/cau-hinh', ADMIN_BRANCH_NOTIFICATIONS_PATH, '/quan-ly-to-chuc', '/quan-ly-to-chuc/lich-hen', '/quan-ly-to-chuc/ca-lam', '/quan-ly-to-chuc/tai-chinh', '/quan-ly-to-chuc/bao-cao', '/quan-ly-to-chuc/chi-nhanh', '/quan-ly-to-chuc/nhan-su', '/quan-ly-to-chuc/dich-vu', '/quan-ly-to-chuc/nhat-ky', ADMIN_ORGANIZATION_NOTIFICATIONS_PATH, '/quan-ly-to-chuc/cau-hinh'].includes(location.pathname)
   const items = organizationArea ? organizationItems : branchItems
   const branchScope = useManagedBranchScope(user, !organizationArea)
   const organizationScope = useOrganizationScope(organizationArea)
@@ -157,7 +156,7 @@ export function AdminShell() {
   }
 
   return (
-    <div className={`admin-shell ${warmAdminArea ? 'admin-shell--warm' : ''} ${sidebarCompact ? 'is-sidebar-compact' : ''}`}>
+    <div className={`admin-shell ${sidebarCompact ? 'is-sidebar-compact' : ''}`}>
       <Seo title={`${sectionTitle(location.pathname)} | DentaVie`} description="Khu vực vận hành DentaVie." path={location.pathname} noIndex />
       <aside
         ref={sidebarRef}
@@ -176,7 +175,7 @@ export function AdminShell() {
             }}
             aria-label={sidebarCompact ? 'Mở rộng thanh điều hướng' : 'Thu gọn thanh điều hướng'}
           >
-            <img className="admin-brand-wordmark" src={warmAdminArea ? '/branding/dentavie-logo-horizontal-white.png' : '/branding/dentavie-logo-horizontal-color.png'} alt="DentaVie" />
+            <img className="admin-brand-wordmark" src="/branding/dentavie-logo-horizontal-color.png" alt="DentaVie" />
             <img className="admin-brand-symbol" src="/branding/dentavie-symbol-color-padded.png" alt="DentaVie" />
           </Link>
           {!sidebarCompact && <button

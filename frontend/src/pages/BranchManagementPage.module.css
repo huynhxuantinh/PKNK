@@ -3,7 +3,6 @@
   background: #f4fbfc;
   color: #082d4a;
 }
-
 .main {
   max-width: 1180px;
   margin: 0 auto;
@@ -143,23 +142,3 @@
     flex: 1;
   }
 }
-
-.page { background: #fcf8f4; color: #4f2830; }
-.hero { background: linear-gradient(115deg, #562d35, #913d49); }
-.hero p { color: #f5dcd7; }
-.hero :global(.eyebrow) { color: #f5dcd7; }
-.hero select { color: #4f2830; }
-.schedule { border-color: #ead9d0; box-shadow: 0 12px 30px rgb(92 44 48 / 4%); }
-.schedule :global(.eyebrow) { color: #983e4a; }
-.schedule h2 { color: #4f2830; }
-.viewSwitch button { border-color: #ead9d0; color: #806967; }
-.viewSwitch button.active { border-color: #d5a6a2; background: #f8eae4; color: #983e4a; }
-.filters { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.filters label { min-width: 0; color: #74585a; }
-.filters input, .filters select { box-sizing: border-box; width: 100%; min-width: 0; border-color: #dfc2bd; color: #4f2830; font: inherit; font-weight: 500; }
-.filters input:focus-visible, .filters select:focus-visible, .viewSwitch button:focus-visible { outline: 3px solid #d99197; outline-offset: 2px; }
-.pendingNotice { border-color: #e9ccc5; background: #fdf2ed; color: #983e4a; }
-.schedule :global(.admin-data-table th) { background: #fcf6f1; }
-.schedule :global(.appointment-list__toolbar input:focus-visible) { outline: 3px solid #d99197; outline-offset: 2px; }
-@media (max-width: 1100px) { .filters { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 520px) { .filters { grid-template-columns: minmax(0, 1fr); } }

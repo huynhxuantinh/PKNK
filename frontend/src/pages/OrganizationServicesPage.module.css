@@ -67,30 +67,6 @@
   min-width: 220px;
 }
 
-:global(.admin-shell--warm) .toolbar {
-  border-color: #ead9d0;
-  background: #fcf6f1;
-}
-
-:global(.admin-shell--warm) .toolbar label {
-  color: #60323a;
-}
-
-:global(.admin-shell--warm) .toolbar input,
-:global(.admin-shell--warm) .toolbar select {
-  border-color: #dfc2bd;
-  color: #4f2830;
-}
-
-:global(.admin-shell--warm) .toolbar small,
-:global(.admin-shell--warm) .serviceCell small {
-  color: #806967;
-}
-
-:global(.admin-shell--warm) .serviceCell strong {
-  color: #4f2830;
-}
-
 @media (max-width: 720px) {
   .toolbar {
     align-items: stretch;

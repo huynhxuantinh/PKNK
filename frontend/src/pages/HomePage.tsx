@@ -12,6 +12,30 @@ import { homeSeo, organizationSchema, websiteSchema } from "../seo/seoConfig";
 import type { Branch } from "../types/api";
 import "./HomePage.css";
 
+const slides = [
+  {
+    src: "/hero/banner-cham-soc-gia-dinh.png",
+    webpSrcSet: "/hero/banner-cham-soc-gia-dinh-768.webp 768w, /hero/banner-cham-soc-gia-dinh-1440.webp 1440w",
+    alt: "Chăm sóc răng toàn diện cho cả gia đình",
+    width: 1916,
+    height: 821,
+  },
+  {
+    src: "/hero/banner-nieng-rang.png",
+    webpSrcSet: "/hero/banner-nieng-rang-768.webp 768w, /hero/banner-nieng-rang-1440.webp 1440w",
+    alt: "Niềng răng trong suốt thẩm mỹ",
+    width: 1942,
+    height: 809,
+  },
+  {
+    src: "/hero/banner-he-uu-dai.png",
+    webpSrcSet: "/hero/banner-he-uu-dai-768.webp 768w, /hero/banner-he-uu-dai-1440.webp 1440w",
+    alt: "Chương trình chăm sóc răng miệng DentaVie",
+    width: 1983,
+    height: 793,
+  },
+];
+
 const homeStructuredData = [organizationSchema, websiteSchema];
 
 const services = [
@@ -64,6 +88,107 @@ const services = [
       "Không gian nhẹ nhàng giúp trẻ hình thành thói quen chăm sóc răng.",
   },
 ];
+
+function HeroSlider() {
+  const [active, setActive] = useState(0);
+  const touchStartX = useRef<number | null>(null);
+  const touchEndX = useRef<number | null>(null);
+
+  useEffect(() => {
+    const timer = window.setInterval(
+      () => setActive((current) => (current + 1) % slides.length),
+      6500,
+    );
+    return () => window.clearInterval(timer);
+  }, []);
+
+  const move = (direction: number) =>
+    setActive(
+      (current) => (current + direction + slides.length) % slides.length,
+    );
+
+  const handleTouchStart = (event: React.TouchEvent) => {
+    touchStartX.current = event.touches[0].clientX;
+    touchEndX.current = null;
+  };
+
+  const handleTouchMove = (event: React.TouchEvent) => {
+    touchEndX.current = event.touches[0].clientX;
+  };
+
+  const handleTouchEnd = () => {
+    if (touchStartX.current === null || touchEndX.current === null) return;
+    const diff = touchStartX.current - touchEndX.current;
+    if (Math.abs(diff) > 40) {
+      if (diff > 0) {
+        move(1);
+      } else {
+        move(-1);
+      }
+    }
+    touchStartX.current = null;
+    touchEndX.current = null;
+  };
+
+  return (
+    <section
+      className="hero-slider"
+      aria-label="Thông tin nổi bật"
+      onTouchStart={handleTouchStart}
+      onTouchMove={handleTouchMove}
+      onTouchEnd={handleTouchEnd}
+    >
+      <div
+        className="hero-slides"
+        style={{ transform: `translateX(-${active * 100}%)` }}
+      >
+        {slides.map((slide, index) => (
+          <picture key={slide.src}>
+            <source
+              type="image/webp"
+              srcSet={slide.webpSrcSet}
+              sizes="(max-width: 768px) 100vw, min(100vw - 48px, 1280px)"
+            />
+            <img
+              src={slide.src}
+              alt={slide.alt}
+              width={slide.width}
+              height={slide.height}
+              loading={index === 0 ? "eager" : "lazy"}
+              fetchPriority={index === 0 ? "high" : "auto"}
+              decoding="async"
+            />
+          </picture>
+        ))}
+      </div>
+      <button
+        className="slider-arrow slider-prev"
+        onClick={() => move(-1)}
+        aria-label="Ảnh trước"
+      >
+        ‹
+      </button>
+      <button
+        className="slider-arrow slider-next"
+        onClick={() => move(1)}
+        aria-label="Ảnh tiếp theo"
+      >
+        ›
+      </button>
+      <div className="slider-dots">
+        {slides.map((slide, index) => (
+          <button
+            key={slide.src}
+            className={index === active ? "active" : ""}
+            onClick={() => setActive(index)}
+            aria-label={`Xem ảnh ${index + 1}`}
+            aria-current={index === active ? "true" : undefined}
+          />
+        ))}
+      </div>
+    </section>
+  );
+}
 
 export function HomePage() {
   const [branches, setBranches] = useState<Branch[]>([]);
@@ -265,7 +390,7 @@ export function HomePage() {
       <header className="site-header">
         <a className="brand" href="#top" aria-label="Trang chủ DentaVie">
           <img
-            src="/branding/dentavie-logo-horizontal-white.png"
+            src="/branding/dentavie-logo-horizontal-color.png"
             alt="DentaVie"
           />
         </a>
@@ -321,22 +446,18 @@ export function HomePage() {
       </div>
 
       <main id="top">
-        <section className="hero-wrap" aria-labelledby="hero-title">
-          <div className="hero-content">
-            <p className="hero-kicker"><span aria-hidden="true" /> Nha khoa DentaVie</p>
-            <h1 id="hero-title">Chăm chút nụ cười,<br />trọn vẹn an tâm.</h1>
-            <p className="hero-description">
-              Một nơi dành cho nụ cười khỏe mạnh của bạn và gia đình. Tìm chi nhánh thuận tiện và đặt lịch khám chỉ trong vài bước.
-            </p>
-            <div className="hero-actions">
-              <Link className="hero-booking-cta" to="/dat-lich">Đặt lịch khám <span aria-hidden="true">↗</span></Link>
-              <a className="hero-branch-cta" href="#chi-nhanh">Tìm chi nhánh <span aria-hidden="true">→</span></a>
-            </div>
-            <div className="hero-note"><span aria-hidden="true">✳</span> Đồng hành cùng bạn trong từng lần thăm khám</div>
-          </div>
-          <div className="hero-visual">
-            <img src="/images/branches/quan-1.jpg" alt="Không gian phòng khám nha khoa" fetchPriority="high" />
-            <div className="hero-visual-caption"><span>Chăm sóc tận tâm</span><strong>Dành cho nụ cười của bạn.</strong></div>
+        <h1 className="sr-only">
+          Nha khoa DentaVie – Chăm sóc răng miệng toàn diện tại TP.HCM
+        </h1>
+        <section className="hero-wrap">
+          <HeroSlider />
+          <div className="hero-actions">
+            <Link className="hero-booking-cta" to="/dat-lich">
+              Đặt lịch khám
+            </Link>
+            <a className="hero-branch-cta" href="#chi-nhanh">
+              Tìm chi nhánh <span aria-hidden="true">→</span>
+            </a>
           </div>
         </section>
 

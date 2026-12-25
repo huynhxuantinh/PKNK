@@ -212,24 +212,18 @@ describe('DentistDashboardPage', () => {
   })
 
   it('filters upcoming appointments by the selected day range', async () => {
-    vi.useFakeTimers({ toFake: ['Date'] })
-    vi.setSystemTime(new Date('2026-11-04T08:00:00+07:00'))
-    try {
-      const tomorrow = appointment('TOMORROW', 'CONFIRMED')
-      tomorrow.starts_at = '2026-11-05T09:00:00+07:00'
-      tomorrow.ends_at = '2026-11-05T09:30:00+07:00'
-      mocks.listSchedule.mockResolvedValue({ data: [appointment('TODAY', 'CONFIRMED'), tomorrow] })
-      const renderer = await renderDashboard()
-      const dayRange = renderer.root.findAllByType('select')[0]
+    const tomorrow = appointment('TOMORROW', 'CONFIRMED')
+    tomorrow.starts_at = '2026-11-05T09:00:00+07:00'
+    tomorrow.ends_at = '2026-11-05T09:30:00+07:00'
+    mocks.listSchedule.mockResolvedValue({ data: [appointment('TODAY', 'CONFIRMED'), tomorrow] })
+    const renderer = await renderDashboard()
+    const dayRange = renderer.root.findAllByType('select')[0]
 
-      await act(async () => {
-        dayRange.props.onChange({ target: { value: 'TOMORROW' } })
-      })
+    await act(async () => {
+      dayRange.props.onChange({ target: { value: 'TOMORROW' } })
+    })
 
-      expect(pageText(renderer)).toContain('Bệnh nhân TOMORROW')
-      expect(pageText(renderer)).not.toContain('Bệnh nhân TODAY')
-    } finally {
-      vi.useRealTimers()
-    }
+    expect(pageText(renderer)).toContain('Bệnh nhân TOMORROW')
+    expect(pageText(renderer)).not.toContain('Bệnh nhân TODAY')
   })
 })

@@ -268,7 +268,7 @@ export function DentistDashboardPage() {
       <header className="dentist-header">
         <Link className="brand" to="/" aria-label="Trang chủ DentaVie">
           <img
-            src="/branding/dentavie-logo-horizontal-white.png"
+            src="/branding/dentavie-logo-horizontal-color.png"
             alt="DentaVie"
           />
         </Link>

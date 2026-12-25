@@ -76,9 +76,8 @@ function RecordsLayout({
   path: string;
   children: ReactNode;
 }) {
-  const isWarmPage = ["/lich-hen", "/lich-su-kham", "/hoa-don", "/thong-bao"].includes(path);
   return (
-    <div className={`site-shell patient-records-page ${isWarmPage ? "patient-records-warm" : ""} ${styles.page}`}>
+    <div className={`site-shell patient-records-page ${styles.page}`}>
       <Seo
         title={`${title} | DentaVie`}
         description={description}
@@ -88,7 +87,7 @@ function RecordsLayout({
       <header className="site-header">
         <Link className="brand" to="/" aria-label="Trang chủ DentaVie">
           <img
-            src={isWarmPage ? "/branding/dentavie-logo-horizontal-white.png" : "/branding/dentavie-logo-horizontal-color.png"}
+            src="/branding/dentavie-logo-horizontal-color.png"
             alt="DentaVie"
           />
         </Link>
