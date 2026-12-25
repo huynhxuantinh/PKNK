@@ -457,6 +457,27 @@ class BranchSchedulingManagementTests(APITestCase):
         self.assertEqual(appointment.status_histories.count(), 2)
         self.assertEqual(AuditEvent.objects.filter(resource_id=str(appointment.pk), action="APPOINTMENT_STATUS_CHANGED").count(), 2)
 
+    def test_organization_can_change_check_in_window_for_existing_appointment(self):
+        start = datetime(2030, 1, 10, 9, tzinfo=ZoneInfo("Asia/Ho_Chi_Minh"))
+        appointment = self.create_appointment("APT-EARLY", starts_at=start)
+        self.client.force_authenticate(self.org_admin)
+        settings = reverse("management:organization-detail", kwargs={"organization_id": self.organization.pk})
+        for invalid in (-1, 1441, 0.5):
+            result = self.client.patch(settings, {"check_in_early_minutes": invalid}, format="json")
+            self.assertEqual(result.status_code, 400)
+        result = self.client.patch(settings, {"check_in_early_minutes": 150}, format="json")
+        self.assertEqual(result.status_code, 200, result.data)
+        self.client.force_authenticate(self.branch_admin)
+        url = reverse("management:appointment-check-in", kwargs={"public_code": appointment.public_code})
+        opening = start - timedelta(minutes=150)
+        with patch("django.utils.timezone.now", return_value=opening - timedelta(seconds=1)):
+            self.assertEqual(self.client.post(url).status_code, 409)
+        with patch("django.utils.timezone.now", return_value=opening):
+            result = self.client.post(url)
+            self.assertEqual(result.status_code, 200, result.data)
+        appointment.refresh_from_db()
+        self.assertEqual(appointment.status, Appointment.Status.CHECKED_IN)
+
     def test_check_in_is_rejected_before_check_in_window(self):
         appointment = self.create_appointment(
             "APT-CHECK-IN-TOO-EARLY",

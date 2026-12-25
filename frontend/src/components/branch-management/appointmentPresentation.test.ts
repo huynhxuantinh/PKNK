@@ -30,6 +30,14 @@ const appointment: ManagementAppointment = {
 }
 
 describe('appointment action window', () => {
+  it('uses the configured 06:30 opening for a 09:00 appointment', () => {
+    const early = { ...appointment, check_in_opens_at: '2026-11-05T06:30:00+07:00' }
+    const opening = Date.parse(early.check_in_opens_at)
+    expect(appointmentActionHint(early, opening - 1000)).toContain('06:30')
+    expect(appointmentActionWindow(early, opening - 1000).canCheckIn).toBe(false)
+    expect(appointmentActionWindow(early, opening).canCheckIn).toBe(true)
+  })
+
   it('opens check-in two hours before the appointment and no-show after grace', () => {
     const beforeCheckIn = appointmentActionWindow(
       appointment,

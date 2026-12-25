@@ -13,6 +13,7 @@ interface OrganizationFormState {
   autoConfirm: boolean
   slotHoldMinutes: string
   cancellationCutoffMinutes: string
+  checkInEarlyMinutes: string
   noShowGraceMinutes: string
 }
 
@@ -23,6 +24,7 @@ function toForm(organization: ManagedOrganization): OrganizationFormState {
     autoConfirm: organization.auto_confirm,
     slotHoldMinutes: String(organization.slot_hold_minutes),
     cancellationCutoffMinutes: String(organization.cancellation_cutoff_minutes),
+    checkInEarlyMinutes: String(organization.check_in_early_minutes ?? 120),
     noShowGraceMinutes: String(organization.no_show_grace_minutes),
   }
 }
@@ -80,6 +82,7 @@ export function OrganizationSettingsPanel({ organizationId }: { organizationId: 
     if (form.autoConfirm !== organization.auto_confirm) changes.push('tự động xác nhận lịch hẹn')
     if (Number(form.slotHoldMinutes) !== organization.slot_hold_minutes) changes.push('thời gian giữ chỗ')
     if (Number(form.cancellationCutoffMinutes) !== organization.cancellation_cutoff_minutes) changes.push('hạn hủy lịch')
+    if (Number(form.checkInEarlyMinutes) !== (organization.check_in_early_minutes ?? 120)) changes.push('thời gian check-in sớm')
     if (Number(form.noShowGraceMinutes) !== organization.no_show_grace_minutes) changes.push('ân hạn không đến')
     return changes
   }
@@ -106,6 +109,7 @@ export function OrganizationSettingsPanel({ organizationId }: { organizationId: 
         auto_confirm: form.autoConfirm,
         slot_hold_minutes: Number(form.slotHoldMinutes),
         cancellation_cutoff_minutes: Number(form.cancellationCutoffMinutes),
+        check_in_early_minutes: Number(form.checkInEarlyMinutes),
         no_show_grace_minutes: Number(form.noShowGraceMinutes),
       })
       if (organizationIdRef.current !== requestedOrganizationId) return
@@ -197,6 +201,19 @@ export function OrganizationSettingsPanel({ organizationId }: { organizationId: 
               value={form.cancellationCutoffMinutes}
               onChange={(event) => update('cancellationCutoffMinutes', event.target.value)}
             />
+          </label>
+          <label>
+            Cho phép check-in trước (phút)
+            <input
+              required
+              type="number"
+              min="0"
+              max="1440"
+              step="1"
+              value={form.checkInEarlyMinutes}
+              onChange={(event) => update('checkInEarlyMinutes', event.target.value)}
+            />
+            <small>Nhập từ 0 đến 1.440 phút. Ví dụ, nhập 150 để tiếp nhận từ 06:30 cho lịch 09:00.</small>
           </label>
           <label>
             Ân hạn không đến (phút)

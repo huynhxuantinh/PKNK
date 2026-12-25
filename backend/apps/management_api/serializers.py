@@ -19,6 +19,8 @@ from .exceptions import ManagementConflict
 
 
 class OrganizationManagementSerializer(serializers.ModelSerializer):
+    check_in_early_minutes = serializers.IntegerField(min_value=0, max_value=1440, required=False)
+
     def validate_timezone(self, value):
         try:
             ZoneInfo(value)
@@ -31,7 +33,7 @@ class OrganizationManagementSerializer(serializers.ModelSerializer):
         fields = (
             "id_organization", "name", "slug", "timezone", "auto_confirm",
             "slot_hold_minutes", "cancellation_cutoff_minutes",
-            "no_show_grace_minutes", "is_active", "created_at", "updated_at",
+            "check_in_early_minutes", "no_show_grace_minutes", "is_active", "created_at", "updated_at",
         )
         # Organization deactivation has no dedicated recovery workflow. Keep it
         # out of ordinary settings updates so an admin cannot revoke their own

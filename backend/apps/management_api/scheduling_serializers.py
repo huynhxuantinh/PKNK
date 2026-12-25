@@ -94,9 +94,7 @@ class CalendarAppointmentSerializer(serializers.ModelSerializer):
     no_show_opens_at = serializers.SerializerMethodField()
 
     def get_check_in_opens_at(self, appointment):
-        return appointment.starts_at - timedelta(
-            minutes=AppointmentService.CHECK_IN_EARLY_MINUTES
-        )
+        return AppointmentService.check_in_opens_at(appointment)
 
     def get_no_show_opens_at(self, appointment):
         return appointment.starts_at + timedelta(

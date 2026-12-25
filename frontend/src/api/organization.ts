@@ -13,6 +13,7 @@ export interface ManagedOrganization {
   auto_confirm: boolean
   slot_hold_minutes: number
   cancellation_cutoff_minutes: number
+  check_in_early_minutes: number
   no_show_grace_minutes: number
   is_active: boolean
   created_at: string
@@ -27,6 +28,7 @@ export type OrganizationInput = Partial<
     | 'auto_confirm'
     | 'slot_hold_minutes'
     | 'cancellation_cutoff_minutes'
+    | 'check_in_early_minutes'
     | 'no_show_grace_minutes'
     | 'is_active'
   >

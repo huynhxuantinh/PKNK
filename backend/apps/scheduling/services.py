@@ -82,7 +82,11 @@ ALLOWED_ACTORS = {
 
 
 class AppointmentService:
-    CHECK_IN_EARLY_MINUTES = 120
+    @staticmethod
+    def check_in_opens_at(appointment):
+        return appointment.starts_at - timedelta(
+            minutes=appointment.branch.organization.check_in_early_minutes
+        )
 
     @classmethod
     def expire_due_holds(cls, *, now=None, branch_id=None):
@@ -207,15 +211,13 @@ class AppointmentService:
                 raise ValidationError("Chưa hết thời gian ân hạn để đánh dấu không đến.")
 
         if to_status == Appointment.Status.CHECKED_IN:
-            check_in_opens_at = appointment.starts_at - timedelta(
-                minutes=AppointmentService.CHECK_IN_EARLY_MINUTES
-            )
+            check_in_opens_at = AppointmentService.check_in_opens_at(appointment)
             check_in_closes_at = appointment.starts_at + timedelta(
                 minutes=appointment.branch.organization.no_show_grace_minutes
             )
             if occurred_at < check_in_opens_at:
                 raise ValidationError(
-                    "Chỉ có thể check-in trong vòng 2 giờ trước giờ hẹn."
+                    "Chưa đến thời gian tiếp nhận theo cấu hình của tổ chức."
                 )
             if occurred_at > check_in_closes_at:
                 raise ValidationError(

@@ -11,6 +11,7 @@ class Organization(models.Model):
     auto_confirm = models.BooleanField(default=True)
     slot_hold_minutes = models.SmallIntegerField(default=10)
     cancellation_cutoff_minutes = models.IntegerField(default=1440)
+    check_in_early_minutes = models.SmallIntegerField(default=120)
     no_show_grace_minutes = models.SmallIntegerField(default=15)
     is_active = models.BooleanField(default=True)
     created_at = models.DateTimeField(auto_now_add=True)
@@ -27,6 +28,10 @@ class Organization(models.Model):
             models.CheckConstraint(
                 condition=models.Q(cancellation_cutoff_minutes__gte=0),
                 name="ck_org_cancellation_cutoff",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(check_in_early_minutes__range=(0, 1440)),
+                name="ck_org_check_in_early",
             ),
             models.CheckConstraint(
                 condition=models.Q(no_show_grace_minutes__range=(0, 120)),
